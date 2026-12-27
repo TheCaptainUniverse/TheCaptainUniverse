@@ -13,9 +13,7 @@ I work on retrieval math, numerical stability, indexing and chunking edge cases,
 
 ### Selected Open-Source Contributions
 
-<!-- MERGED_COUNT:START -->29<!-- MERGED_COUNT:END --> merged upstream pull requests across IR, RAG, RecSys, and LLM agent repositories — browse [all merged PRs](https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3ATheCaptainUniverse) or [open PRs](https://github.com/pulls?q=is%3Apr+is%3Aopen+author%3ATheCaptainUniverse).
-
-| Area | Repository | Merged Fix |
+| Area | Repository | Contribution |
 |---|---|---|
 | **IR & Search** | [terrier-org/pyterrier](https://github.com/terrier-org/pyterrier) | Preserve right-only queries in the `Concatenate` (`^`) operator ([#696](https://github.com/terrier-org/pyterrier/pull/696)) |
 | **IR & Search** | [neuml/txtai](https://github.com/neuml/txtai) | Guard empty scores and non-positive `maxscore` in `Normalize.default` ([#1971](https://github.com/neuml/txtai/pull/1971)) |
@@ -29,7 +27,7 @@ I work on retrieval math, numerical stability, indexing and chunking edge cases,
 | **RecSys & Eval** | [OpenBMB/UltraEval-Audio](https://github.com/OpenBMB/UltraEval-Audio) | Enforce word boundaries in `ChoicesEval` and `MCQ` answer extraction ([#57](https://github.com/OpenBMB/UltraEval-Audio/pull/57)) |
 
 <details>
-<summary><strong>Recent Merged PRs</strong> (auto-updated daily)</summary>
+<summary>Recent merged PRs (<!-- MERGED_COUNT:START -->29<!-- MERGED_COUNT:END --> total)</summary>
 
 <!-- RECENT_PRS:START -->
 - `2026-12-27` — [**gptme/gptme#7297**](https://github.com/gptme/gptme/pull/7297): fix(lessons): validate effectiveness arm counters before scoring
@@ -38,6 +36,8 @@ I work on retrieval math, numerical stability, indexing and chunking edge cases,
 - `2026-12-25` — [**MotleyAI/slayer#847**](https://github.com/MotleyAI/slayer/pull/847): fix(search): deduplicate rankings and validate non-negative k in rrf_fuse
 - `2026-12-25` — [**DemonDamon/AgenticX#544**](https://github.com/DemonDamon/AgenticX/pull/544): fix(evaluation): enforce 1-to-1 matching in TrajectoryMatcher ANY_ORDER mode
 <!-- RECENT_PRS:END -->
+
+[View all merged PRs →](https://github.com/search?q=is%3Apr+is%3Amerged+author%3ATheCaptainUniverse&type=pullrequests)
 
 </details>
 
