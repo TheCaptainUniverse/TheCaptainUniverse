@@ -29,10 +29,10 @@ jobs:
 
       - name: Commit changes if updated
         run: |
-          if ! git diff --quiet README.md; then
+          if ! git diff --quiet README.md assets/oss-board-dark.svg assets/oss-board-light.svg; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add README.md
-            git commit -m "chore: refresh recent merged PRs"
+            git add README.md assets/oss-board-dark.svg assets/oss-board-light.svg
+            git commit -m "chore: refresh merged PRs and impact board"
             git push
           fi
