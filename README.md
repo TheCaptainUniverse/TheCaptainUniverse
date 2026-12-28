@@ -27,14 +27,14 @@ I work on retrieval math, numerical stability, indexing and chunking edge cases,
 | **RecSys & Eval** | [OpenBMB/UltraEval-Audio](https://github.com/OpenBMB/UltraEval-Audio) | Enforce word boundaries in `ChoicesEval` and `MCQ` answer extraction ([#57](https://github.com/OpenBMB/UltraEval-Audio/pull/57)) |
 
 <details>
-<summary>Recent merged PRs (<!-- MERGED_COUNT:START -->29<!-- MERGED_COUNT:END --> total)</summary>
+<summary>Recent merged PRs (<!-- MERGED_COUNT:START -->33<!-- MERGED_COUNT:END --> total)</summary>
 
 <!-- RECENT_PRS:START -->
+- `2026-12-28` — [**RUC-NLPIR/FlashRAG#305**](https://github.com/RUC-NLPIR/FlashRAG/pull/305): fix(evaluator): handle empty golden_answers lists in ROUGE and BLEU
+- `2026-12-28` — [**NPC-Worldwide/npcpy#518**](https://github.com/NPC-Worldwide/npcpy/pull/518): fix(memory): guard zero-norm doc embeddings and non-positive top_k
+- `2026-12-27` — [**stevereiner/flexible-graphrag#26**](https://github.com/stevereiner/flexible-graphrag/pull/26): fix(retrieval): guard score fusion and source ranking against non-finite scores
+- `2026-12-27` — [**camelot-dev/camelot#943**](https://github.com/camelot-dev/camelot/pull/943): fix(utils): avoid temp file leaks on download failure and empty table joints in scale_image
 - `2026-12-27` — [**gptme/gptme#7297**](https://github.com/gptme/gptme/pull/7297): fix(lessons): validate effectiveness arm counters before scoring
-- `2026-12-27` — [**StanislavV01/pdfctx#31**](https://github.com/StanislavV01/pdfctx/pull/31): fix(search,embed): guard non-positive limits and validate provider indices
-- `2026-12-26` — [**sirkirby/unifi-mcp#1424**](https://github.com/sirkirby/unifi-mcp/pull/1424): fix(core): ignore non-finite metrics and boolean timestamps in stats_series
-- `2026-12-25` — [**MotleyAI/slayer#847**](https://github.com/MotleyAI/slayer/pull/847): fix(search): deduplicate rankings and validate non-negative k in rrf_fuse
-- `2026-12-25` — [**DemonDamon/AgenticX#544**](https://github.com/DemonDamon/AgenticX/pull/544): fix(evaluation): enforce 1-to-1 matching in TrajectoryMatcher ANY_ORDER mode
 <!-- RECENT_PRS:END -->
 
 [View all merged PRs →](https://github.com/search?q=is%3Apr+is%3Amerged+author%3ATheCaptainUniverse&type=pullrequests)
