@@ -14,7 +14,7 @@
     <!-- Header bar matching Open-Source Impact board -->
     <circle cx="36" cy="28" r="3.2" fill="#1a7f37" />
     <text x="49" y="32" fill="#57606a" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.2">IDENTITY · @THECAPTAINUNIVERSE</text>
-    <text x="850" y="32" text-anchor="end" fill="#6e7781" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">CS · RECSYS · IR · RAG · AGENTS</text>
+    <text x="850" y="32" text-anchor="end" fill="#6e7781" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">SE · BACKEND · RECSYS · IR · RAG · AGENTS</text>
     <line x1="28" y1="46" x2="852" y2="46" stroke="#dce2e8" stroke-width="1" />
 
     <!-- Soft halo behind retrieval origin -->
@@ -70,22 +70,22 @@
     <!-- Left identity & positioning block -->
     <text x="28" y="92" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.6">Captain Universe</text>
 
-    <text x="28" y="117" fill="#57606a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500">CS student focused on Recommender Systems, IR, RAG &amp; LLM Agents.</text>
-    <text x="28" y="137" fill="#6e7781" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400">Working on retrieval math, numerical stability, and verified upstream fixes.</text>
+    <text x="28" y="117" fill="#57606a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500">Software Engineering student · Java Backend, RecSys, IR, RAG &amp; Agents.</text>
+    <text x="28" y="137" fill="#6e7781" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400">Bridging backend &amp; middleware systems with retrieval math &amp; verified fixes.</text>
 
     <!-- Positioning pills matching impact board pill language -->
     <g transform="translate(28, 152)">
-      <rect x="0" y="0" width="128" height="24" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
+      <rect x="0" y="0" width="162" height="24" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
       <circle cx="13" cy="12" r="2.8" fill="#1a7f37" />
-      <text x="23" y="15.5" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">Retrieval Math</text>
+      <text x="23" y="15.5" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">Backend &amp; Middleware</text>
 
-      <rect x="136" y="0" width="158" height="24" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
-      <circle cx="149" cy="12" r="2.8" fill="#0969da" />
-      <text x="159" y="15.5" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">Numerical Stability</text>
+      <rect x="170" y="0" width="128" height="24" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
+      <circle cx="183" cy="12" r="2.8" fill="#0969da" />
+      <text x="193" y="15.5" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">Retrieval Math</text>
 
-      <rect x="302" y="0" width="154" height="24" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
-      <circle cx="315" cy="12" r="2.8" fill="#8250df" />
-      <text x="325" y="15.5" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">Upstream Bug Fixes</text>
+      <rect x="306" y="0" width="154" height="24" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
+      <circle cx="319" cy="12" r="2.8" fill="#8250df" />
+      <text x="329" y="15.5" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">Upstream Bug Fixes</text>
     </g>
   </g>
 
