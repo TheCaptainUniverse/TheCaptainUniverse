@@ -3,6 +3,11 @@ name: Update Recent Merged PRs
 on:
   schedule:
     - cron: "0 1 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "featured.yml"
   workflow_dispatch:
 
 permissions:

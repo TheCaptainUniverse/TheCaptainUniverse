@@ -1,0 +1,94 @@
+# Curated portfolio entries rendered into README.md -> Selected Contributions.
+# Edit this file to add, reorder, or hide entries (`featured: false`).
+# GitHub Actions automatically syncs live repo stars, links, and table formatting.
+# Tip: run `python scripts/update_recent_prs.py --suggest` to score new merged PR candidates.
+
+- repo: terrier-org/pyterrier
+  pr: 696
+  domain: ir
+  highlight: Preserve right-only queries in `Concatenate` (`^`)
+  tags:
+    - Query Operator
+    - Relational Algebra
+  featured: true
+
+- repo: neuml/txtai
+  pr: 1971
+  domain: ir
+  highlight: Guard empty scores & non-positive `maxscore` in `Normalize`
+  tags:
+    - Numerical Stability
+    - Score Normalization
+  featured: true
+
+- repo: chunkhound/chunkhound
+  pr: 704
+  domain: ir
+  highlight: Preserve non-cosine HNSW metrics in DuckDB compaction
+  tags:
+    - HNSW Indexing
+    - Rust & Python
+  featured: true
+
+- repo: trustgraph-ai/trustgraph
+  pr: 1436
+  domain: rag
+  highlight: Fix special tokens, multibyte slices & overlap bounds
+  tags:
+    - Tokenization
+    - Chunking Robustness
+  featured: true
+
+- repo: doobidoo/mcp-memory-service
+  pr: 2317
+  domain: rag
+  highlight: Fix inverted knee sign (`x - y`) in DBSCAN `eps` estimate
+  tags:
+    - Clustering Math
+    - Agent Memory
+  featured: true
+
+- repo: gptme/gptme
+  pr: 7297
+  domain: agents
+  highlight: Validate effectiveness arm counters before scoring
+  tags:
+    - Bandit Scoring
+    - Input Validation
+  featured: true
+
+- repo: SearchSavior/OpenArc
+  pr: 225
+  domain: agents
+  highlight: Map Qwen3-Coder token IDs & streaming think-state routing
+  tags:
+    - Streaming Parser
+    - Tool Calling
+  featured: true
+
+- repo: sb-ai-lab/RePlay
+  pr: 105
+  domain: recsys
+  highlight: Fix NDCG / MAP denominators for duplicate ground truth
+  tags:
+    - Evaluation Metrics
+    - Mathematical Correctness
+  featured: true
+
+- repo: DataScienceUIBK/Rankify
+  pr: 144
+  domain: recsys
+  highlight: Guard generation metrics against empty sets & references
+  tags:
+    - Evaluation Metrics
+    - Edge-Case Safety
+  featured: true
+
+- repo: OpenBMB/UltraEval-Audio
+  pr: 57
+  domain: recsys
+  highlight: Enforce word boundaries in `ChoicesEval` & `MCQ` extraction
+  tags:
+    - Answer Extraction
+    - Benchmark Accuracy
+  featured: true

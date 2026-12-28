@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Update merged PR stats, recent list, and animated SVG impact boards."""
+"""Update merged PR stats, curated Selected Contributions table, and animated SVG impact boards."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import argparse
 from datetime import datetime, timedelta, timezone
 import html
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -19,6 +20,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parent.parent
 README_PATH = ROOT / "README.md"
+FEATURED_PATH = ROOT / "featured.yml"
 ASSETS_DIR = ROOT / "assets"
 
 COUNT_RE = re.compile(
@@ -29,6 +31,10 @@ RECENT_RE = re.compile(
     r"(<!-- RECENT_PRS:START -->).*?(<!-- RECENT_PRS:END -->)",
     re.DOTALL,
 )
+SELECTED_RE = re.compile(
+    r"(<!-- SELECTED_PRS:START -->).*?(<!-- SELECTED_PRS:END -->)",
+    re.DOTALL,
+)
 
 DOMAINS = (
     ("RAG & Memory", "blue"),
@@ -36,6 +42,21 @@ DOMAINS = (
     ("IR & Search", "green"),
     ("RecSys & Eval", "amber"),
 )
+
+# Canonical domain metadata for featured.yml & Selected Contributions table
+FEATURED_DOMAINS: tuple[tuple[str, str, str], ...] = (
+    ("ir", "IR & Search", "green"),
+    ("rag", "RAG & Memory", "blue"),
+    ("agents", "LLM & Agents", "purple"),
+    ("recsys", "RecSys & Eval", "amber"),
+)
+
+DOMAIN_NAME_TO_KEY: dict[str, str] = {
+    "IR & Search": "ir",
+    "RAG & Memory": "rag",
+    "LLM & Agents": "agents",
+    "RecSys & Eval": "recsys",
+}
 
 # Explicit domain overrides for repositories already contributed to;
 # any newly merged repo falls back to keyword classification below.
@@ -111,6 +132,68 @@ THEMES: dict[str, dict[str, str]] = {
         "amber": "#9a6700",
     },
 }
+
+
+def _strip_quotes(value: str) -> str:
+    value = value.strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+        return value[1:-1]
+    return value
+
+
+def load_featured_config(path: Path = FEATURED_PATH) -> list[dict]:
+    """Parse simple YAML list-of-mappings in featured.yml with zero external deps."""
+    if not path.is_file():
+        return []
+
+    entries: list[dict] = []
+    current: dict | None = None
+    active_list_key: str | None = None
+
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        stripped = raw_line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+
+        indent = len(raw_line) - len(raw_line.lstrip(" "))
+        if indent == 0 and stripped.startswith("- "):
+            if current is not None:
+                entries.append(current)
+            current = {}
+            active_list_key = None
+            rest = stripped[2:].strip()
+            if ":" in rest:
+                k, v = rest.split(":", 1)
+                current[k.strip()] = _strip_quotes(v)
+            continue
+
+        if current is None:
+            continue
+
+        if stripped.startswith("- ") and active_list_key:
+            current.setdefault(active_list_key, []).append(_strip_quotes(stripped[2:]))
+            continue
+
+        if ":" in stripped:
+            k, v = stripped.split(":", 1)
+            key = k.strip()
+            val = v.strip()
+            if not val:
+                current[key] = []
+                active_list_key = key
+            else:
+                active_list_key = None
+                clean = _strip_quotes(val)
+                if key == "pr":
+                    current[key] = int(clean)
+                elif key == "featured":
+                    current[key] = clean.lower() == "true"
+                else:
+                    current[key] = clean
+
+    if current is not None:
+        entries.append(current)
+    return entries
 
 
 def _github_get(url: str, username: str, token: str | None) -> dict:
@@ -234,6 +317,130 @@ def format_pr_lines(items: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def format_selected_table(
+    featured_entries: list[dict], repo_meta: dict[str, dict], username: str
+) -> str:
+    """Render curated featured.yml entries into a domain-grouped Markdown table with live stars."""
+    active = [e for e in featured_entries if e.get("featured", True)]
+    base_raw = f"https://raw.githubusercontent.com/{username}/{username}/main/assets"
+
+    rows = [
+        "| Domain | Repository | Contribution | Stars | PR |",
+        "|---|---|---|---:|---:|",
+    ]
+    for domain_key, domain_label, dot_color in FEATURED_DOMAINS:
+        group = [e for e in active if str(e.get("domain", "")).lower() == domain_key]
+        for idx, entry in enumerate(group):
+            repo = str(entry["repo"])
+            short_repo = repo.split("/", 1)[-1]
+            pr_num = entry["pr"]
+            highlight = str(entry["highlight"])
+            stars = repo_meta.get(repo, {}).get("stars", 0)
+            stars_cell = _format_stars(stars) if stars > 0 else "—"
+
+            if idx == 0:
+                dot_html = (
+                    f'<picture><source media="(prefers-color-scheme: dark)" '
+                    f'srcset="{base_raw}/dot-{dot_color}-dark.svg" />'
+                    f'<img src="{base_raw}/dot-{dot_color}-light.svg" width="9" height="9" alt="" /></picture>'
+                )
+                domain_cell = f"{dot_html} **{domain_label}**"
+            else:
+                domain_cell = ""
+
+            repo_cell = f"[{short_repo}](https://github.com/{repo})"
+            pr_cell = f"[#{pr_num}](https://github.com/{repo}/pull/{pr_num})"
+            rows.append(f"| {domain_cell} | {repo_cell} | {highlight} | {stars_cell} | {pr_cell} |")
+
+    return "\n".join(rows)
+
+
+def score_candidate_prs(
+    all_items: list[dict],
+    featured_entries: list[dict],
+    repo_meta: dict[str, dict],
+) -> list[dict]:
+    """Score non-featured merged PRs across 5 weighted dimensions for manual curation."""
+    featured_keys = {(str(e["repo"]).lower(), int(e["pr"])) for e in featured_entries}
+    now = datetime.now(timezone.utc)
+
+    depth_keywords = (
+        "hnsw", "compaction", "kmeans", "dbscan", "ndcg", "map", "rrf", "bm25",
+        "bipartite", "matching", "sigmoid", "overflow", "normalization", "streaming",
+        "token", "multibyte", "cypher", "fts5", "bom", "utf-8", "redactor", "apply_patch",
+    )
+    severity_keywords = (
+        "crash", "overflow", "nan", "non-finite", "leak", "infinite loop", "escape",
+        "injection", "denominator", "zero-norm", "corrupt", "validate", "guard", "race",
+    )
+    domain_relevance = {
+        "RecSys & Eval": 1.00,
+        "IR & Search": 0.95,
+        "RAG & Memory": 0.90,
+        "LLM & Agents": 0.85,
+    }
+
+    candidates: list[dict] = []
+    for item in all_items:
+        repo = _repo_from_item(item)
+        pr_num = int(item.get("number") or 0)
+        if (repo.lower(), pr_num) in featured_keys:
+            continue
+
+        title = str(item.get("title") or "")
+        title_l = title.lower()
+        info = repo_meta.get(repo, {})
+        stars = int(info.get("stars") or 0)
+        domain = classify_repo(repo, info)
+
+        # 1. Technical depth (35%)
+        depth_hits = sum(1 for kw in depth_keywords if kw in title_l)
+        depth_score = min(1.0, 0.45 + 0.22 * depth_hits)
+
+        # 2. Research direction relevance (30%)
+        rel_score = domain_relevance.get(domain, 0.75)
+
+        # 3. Repository impact (15%)
+        impact_score = min(1.0, math.log10(max(10, stars)) / 4.2)
+
+        # 4. Practical bug severity (15%)
+        sev_hits = sum(1 for kw in severity_keywords if kw in title_l)
+        sev_score = min(1.0, 0.40 + 0.25 * sev_hits)
+
+        # 5. Recency (5%)
+        ts = item.get("closed_at") or item.get("updated_at") or ""
+        recency_score = 0.5
+        if ts:
+            try:
+                age_days = max(0.0, (now - datetime.fromisoformat(ts.replace("Z", "+00:00"))).total_seconds() / 86400.0)
+                recency_score = math.exp(-age_days / 30.0)
+            except ValueError:
+                pass
+
+        total = (
+            0.35 * depth_score
+            + 0.30 * rel_score
+            + 0.15 * impact_score
+            + 0.15 * sev_score
+            + 0.05 * recency_score
+        ) * 100.0
+
+        candidates.append(
+            {
+                "repo": repo,
+                "pr": pr_num,
+                "domain": domain,
+                "domain_key": DOMAIN_NAME_TO_KEY.get(domain, "agents"),
+                "stars": stars,
+                "title": title,
+                "score": round(total, 1),
+            }
+        )
+
+    candidates.sort(key=lambda c: (-c["score"], -c["stars"]))
+    return candidates
+
+
 def _recent_activity_badge(items: list[dict]) -> str:
     now = datetime.now(timezone.utc)
     day_cutoff = now - timedelta(hours=24)
@@ -282,7 +489,11 @@ def render_impact_board_svg(
         domain_counts[r["domain"]] = domain_counts.get(r["domain"], 0) + 1
 
     # Stacked bar segments across 824px with 4px gaps
-    active_domains = [(name, color_key, domain_counts[name]) for name, color_key in DOMAINS if domain_counts[name] > 0]
+    active_domains = [
+        (name, color_key, domain_counts[name])
+        for name, color_key in DOMAINS
+        if domain_counts[name] > 0
+    ]
     bar_total_w = 824
     gap = 4
     usable_w = bar_total_w - gap * max(0, len(active_domains) - 1)
@@ -467,12 +678,21 @@ def render_impact_board_svg(
 """
 
 
-def update_readme(readme_text: str, total_count: int, recent_block: str) -> str:
+def update_readme(
+    readme_text: str,
+    total_count: int,
+    recent_block: str,
+    selected_block: str | None = None,
+) -> str:
     if not COUNT_RE.search(readme_text) or not RECENT_RE.search(readme_text):
         raise ValueError("Required README markers (MERGED_COUNT / RECENT_PRS) not found.")
 
     updated = COUNT_RE.sub(lambda m: f"{m.group(1)}{total_count}{m.group(2)}", readme_text, count=1)
     updated = RECENT_RE.sub(lambda m: f"{m.group(1)}\n{recent_block}\n{m.group(2)}", updated, count=1)
+    if selected_block and SELECTED_RE.search(updated):
+        updated = SELECTED_RE.sub(
+            lambda m: f"{m.group(1)}\n{selected_block}\n{m.group(2)}", updated, count=1
+        )
     return updated
 
 
@@ -502,6 +722,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--username", default=os.environ.get("GITHUB_USERNAME", "TheCaptainUniverse"))
     parser.add_argument("--limit", type=int, default=5)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--suggest",
+        type=int,
+        nargs="?",
+        const=5,
+        default=0,
+        metavar="N",
+        help="Score non-featured merged PRs and print top N candidates for featured.yml",
+    )
     args = parser.parse_args(argv)
 
     token = _resolve_token()
@@ -510,8 +739,32 @@ def main(argv: list[str] | None = None) -> int:
         print("No merged PRs returned; leaving files untouched.", file=sys.stderr)
         return 0
 
-    unique_repo_names = sorted({_repo_from_item(item) for item in all_items})
-    repo_meta = fetch_repo_metadata(unique_repo_names, username=args.username, token=token)
+    featured_entries = load_featured_config()
+    merged_repo_names = sorted({_repo_from_item(item) for item in all_items})
+    featured_repo_names = [str(e["repo"]) for e in featured_entries if e.get("repo")]
+    all_repo_names = sorted(set(merged_repo_names) | set(featured_repo_names))
+
+    repo_meta = fetch_repo_metadata(all_repo_names, username=args.username, token=token)
+
+    if args.suggest > 0:
+        ranked = score_candidate_prs(all_items, featured_entries, repo_meta)[: args.suggest]
+        print(f"Top {len(ranked)} candidate PRs for featured.yml:")
+        for c in ranked:
+            print(
+                f"  [{c['score']:5.1f}] {c['repo']}#{c['pr']} "
+                f"({c['domain']}, ★ {_format_stars(c['stars'])}) — {c['title']}"
+            )
+        print("\nReady-to-paste YAML snippets:")
+        for c in ranked:
+            print(
+                f"- repo: {c['repo']}\n"
+                f"  pr: {c['pr']}\n"
+                f"  domain: {c['domain_key']}\n"
+                f"  highlight: {_clean_title(c['title'], max_len=60)}\n"
+                f"  featured: true\n"
+            )
+        return 0
+
     repos_info = [
         {
             "full_name": repo,
@@ -519,12 +772,18 @@ def main(argv: list[str] | None = None) -> int:
             "stars": repo_meta[repo]["stars"],
             "domain": classify_repo(repo, repo_meta[repo]),
         }
-        for repo in unique_repo_names
+        for repo in merged_repo_names
     ]
 
     recent_block = format_pr_lines(all_items[: args.limit])
+    selected_block = (
+        format_selected_table(featured_entries, repo_meta, args.username)
+        if featured_entries
+        else None
+    )
+
     original = README_PATH.read_text(encoding="utf-8")
-    updated = update_readme(original, total_count, recent_block)
+    updated = update_readme(original, total_count, recent_block, selected_block=selected_block)
 
     activity_badge = _recent_activity_badge(all_items)
     dark_svg = render_impact_board_svg("dark", total_count, repos_info, all_items[0], activity_badge)
@@ -534,7 +793,9 @@ def main(argv: list[str] | None = None) -> int:
         combined = sum(r["stars"] for r in repos_info)
         print(f"Total merged upstream PRs: {total_count}")
         print(f"Unique upstream repos: {len(repos_info)} | Combined stars: {combined:,}")
-        print(recent_block)
+        if selected_block:
+            print("\nSelected Contributions preview:\n" + selected_block)
+        print("\nRecent merged PRs:\n" + recent_block)
         return 0
 
     changed = False
@@ -561,7 +822,6 @@ def main(argv: list[str] | None = None) -> int:
         print("README.md and impact boards are already up to date.")
         return 0
 
-    combined = sum(r["stars"] for r in repos_info)
     print(f"Updated README.md and impact boards ({total_count} PRs, {len(repos_info)} repos, {combined:,} stars).")
     return 0
 
