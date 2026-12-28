@@ -1,78 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 172" width="880" height="172" role="img" aria-labelledby="title desc">
-  <title id="title">Captain Universe — Recommender Systems, IR, RAG &amp; LLM Agents</title>
-  <desc id="desc">Minimalist dark-theme header banner for Captain Universe with a geometric retrieval-ranking lattice motif.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 196" width="880" height="196" role="img" aria-labelledby="title-dark desc-dark">
+  <title id="title-dark">Captain Universe — Recommender Systems, Information Retrieval, RAG &amp; LLM Agents</title>
+  <desc id="desc-dark">Minimalist dark-theme identity header for Captain Universe in a precision dashboard aesthetic with a retrieval-ranking lattice motif.</desc>
   <defs>
-    <clipPath id="card-clip-dark">
-      <rect x="0.5" y="0.5" width="879" height="171" rx="12" />
+    <clipPath id="banner-clip-dark">
+      <rect x="0.5" y="0.5" width="879" height="195" rx="12" />
     </clipPath>
   </defs>
 
-  <g clip-path="url(#card-clip-dark)">
-    <!-- Crisp architectural dark card surface -->
-    <rect x="0.5" y="0.5" width="879" height="171" rx="12" fill="#131922" />
+  <g clip-path="url(#banner-clip-dark)">
+    <!-- Unified precision dark card surface -->
+    <rect x="0.5" y="0.5" width="879" height="195" rx="12" fill="#131922" />
 
-    <!-- Soft layered halo behind query origin (universal SVG fill, no gradient artifacts) -->
-    <circle cx="622" cy="88" r="96" fill="#3fb950" opacity="0.045" />
-    <circle cx="622" cy="88" r="56" fill="#3fb950" opacity="0.06" />
+    <!-- Header bar matching Open-Source Impact board -->
+    <circle cx="36" cy="28" r="3.2" fill="#3fb950" />
+    <text x="49" y="32" fill="#9198a1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.2">IDENTITY · @THECAPTAINUNIVERSE</text>
+    <text x="850" y="32" text-anchor="end" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">CS · RECSYS · IR · RAG · AGENTS</text>
+    <line x1="28" y1="46" x2="852" y2="46" stroke="#21262d" stroke-width="1" />
 
-    <!-- Right-side vector space coordinate lattice -->
+    <!-- Soft halo behind retrieval origin -->
+    <circle cx="628" cy="120" r="76" fill="#3fb950" opacity="0.045" />
+    <circle cx="628" cy="120" r="44" fill="#3fb950" opacity="0.06" />
+
+    <!-- Right-side vector coordinate lattice -->
     <g fill="#6e7681" opacity="0.34">
-      <circle cx="534" cy="32" r="1.1" /><circle cx="578" cy="32" r="1.1" /><circle cx="622" cy="32" r="1.1" /><circle cx="666" cy="32" r="1.1" /><circle cx="710" cy="32" r="1.1" /><circle cx="754" cy="32" r="1.1" /><circle cx="798" cy="32" r="1.1" /><circle cx="842" cy="32" r="1.1" />
-      <circle cx="534" cy="60" r="1.1" /><circle cx="578" cy="60" r="1.1" /><circle cx="622" cy="60" r="1.1" /><circle cx="666" cy="60" r="1.1" /><circle cx="710" cy="60" r="1.1" /><circle cx="754" cy="60" r="1.1" /><circle cx="798" cy="60" r="1.1" /><circle cx="842" cy="60" r="1.1" />
-      <circle cx="534" cy="88" r="1.1" /><circle cx="578" cy="88" r="1.1" /><circle cx="666" cy="88" r="1.1" /><circle cx="710" cy="88" r="1.1" /><circle cx="798" cy="88" r="1.1" /><circle cx="842" cy="88" r="1.1" />
-      <circle cx="534" cy="116" r="1.1" /><circle cx="578" cy="116" r="1.1" /><circle cx="622" cy="116" r="1.1" /><circle cx="666" cy="116" r="1.1" /><circle cx="710" cy="116" r="1.1" /><circle cx="754" cy="116" r="1.1" /><circle cx="798" cy="116" r="1.1" /><circle cx="842" cy="116" r="1.1" />
-      <circle cx="534" cy="144" r="1.1" /><circle cx="578" cy="144" r="1.1" /><circle cx="622" cy="144" r="1.1" /><circle cx="666" cy="144" r="1.1" /><circle cx="710" cy="144" r="1.1" /><circle cx="754" cy="144" r="1.1" /><circle cx="798" cy="144" r="1.1" /><circle cx="842" cy="144" r="1.1" />
+      <circle cx="548" cy="68" r="1.1" /><circle cx="588" cy="68" r="1.1" /><circle cx="628" cy="68" r="1.1" /><circle cx="668" cy="68" r="1.1" /><circle cx="708" cy="68" r="1.1" /><circle cx="748" cy="68" r="1.1" /><circle cx="788" cy="68" r="1.1" /><circle cx="828" cy="68" r="1.1" />
+      <circle cx="548" cy="94" r="1.1" /><circle cx="588" cy="94" r="1.1" /><circle cx="628" cy="94" r="1.1" /><circle cx="668" cy="94" r="1.1" /><circle cx="708" cy="94" r="1.1" /><circle cx="748" cy="94" r="1.1" /><circle cx="788" cy="94" r="1.1" /><circle cx="828" cy="94" r="1.1" />
+      <circle cx="548" cy="120" r="1.1" /><circle cx="588" cy="120" r="1.1" /><circle cx="668" cy="120" r="1.1" /><circle cx="708" cy="120" r="1.1" /><circle cx="788" cy="120" r="1.1" /><circle cx="828" cy="120" r="1.1" />
+      <circle cx="548" cy="146" r="1.1" /><circle cx="588" cy="146" r="1.1" /><circle cx="628" cy="146" r="1.1" /><circle cx="668" cy="146" r="1.1" /><circle cx="708" cy="146" r="1.1" /><circle cx="748" cy="146" r="1.1" /><circle cx="788" cy="146" r="1.1" /><circle cx="828" cy="146" r="1.1" />
+      <circle cx="548" cy="172" r="1.1" /><circle cx="588" cy="172" r="1.1" /><circle cx="628" cy="172" r="1.1" /><circle cx="668" cy="172" r="1.1" /><circle cx="708" cy="172" r="1.1" /><circle cx="748" cy="172" r="1.1" /><circle cx="788" cy="172" r="1.1" /><circle cx="828" cy="172" r="1.1" />
     </g>
 
     <!-- Concentric nearest-neighbor retrieval rings -->
     <g fill="none" stroke="#6e7681" stroke-width="0.8" stroke-dasharray="2.5 4.5">
-      <circle cx="622" cy="88" r="40" opacity="0.44" />
-      <circle cx="622" cy="88" r="84" opacity="0.30" />
-      <circle cx="622" cy="88" r="126" opacity="0.18" />
+      <circle cx="628" cy="120" r="34" opacity="0.44" />
+      <circle cx="628" cy="120" r="68" opacity="0.30" />
+      <circle cx="628" cy="120" r="102" opacity="0.18" />
     </g>
 
-    <!-- Retrieval curves from query to top-3 ranked candidates -->
-    <path d="M 630 85 C 674 74, 696 54, 741 52" fill="none" stroke="#3fb950" stroke-width="1.5" opacity="0.88" />
-    <path d="M 631 88 L 741 88" fill="none" stroke="#3fb950" stroke-width="1.25" opacity="0.52" />
-    <path d="M 630 91 C 674 102, 696 122, 741 124" fill="none" stroke="#8b949e" stroke-width="1.15" opacity="0.38" />
+    <!-- Retrieval curves to top-3 ranked candidates -->
+    <path d="M 636 117 C 676 106, 698 88, 742 86" fill="none" stroke="#3fb950" stroke-width="1.5" opacity="0.88" />
+    <path d="M 637 120 L 742 120" fill="none" stroke="#3fb950" stroke-width="1.25" opacity="0.54" />
+    <path d="M 636 123 C 676 134, 698 152, 742 154" fill="none" stroke="#8b949e" stroke-width="1.15" opacity="0.38" />
 
     <!-- Query origin node -->
-    <circle cx="622" cy="88" r="11" fill="#3fb950" opacity="0.14" />
-    <circle cx="622" cy="88" r="6" fill="#131922" stroke="#3fb950" stroke-width="1.5" />
-    <circle cx="622" cy="88" r="2.4" fill="#3fb950" />
+    <circle cx="628" cy="120" r="10" fill="#3fb950" opacity="0.14" />
+    <circle cx="628" cy="120" r="5.5" fill="#131922" stroke="#3fb950" stroke-width="1.5" />
+    <circle cx="628" cy="120" r="2.2" fill="#3fb950" />
 
     <!-- Ranked candidate nodes -->
-    <circle cx="748" cy="52" r="5" fill="#131922" stroke="#3fb950" stroke-width="1.5" />
-    <circle cx="748" cy="52" r="2.2" fill="#3fb950" />
+    <circle cx="748" cy="86" r="4.8" fill="#131922" stroke="#3fb950" stroke-width="1.5" />
+    <circle cx="748" cy="86" r="2.1" fill="#3fb950" />
 
-    <circle cx="748" cy="88" r="4.5" fill="#131922" stroke="#2ea043" stroke-width="1.3" />
-    <circle cx="748" cy="88" r="1.9" fill="#2ea043" />
+    <circle cx="748" cy="120" r="4.3" fill="#131922" stroke="#2ea043" stroke-width="1.3" />
+    <circle cx="748" cy="120" r="1.8" fill="#2ea043" />
 
-    <circle cx="748" cy="124" r="4" fill="#131922" stroke="#6e7681" stroke-width="1.2" />
-    <circle cx="748" cy="124" r="1.6" fill="#6e7681" />
+    <circle cx="748" cy="154" r="3.8" fill="#131922" stroke="#6e7681" stroke-width="1.2" />
+    <circle cx="748" cy="154" r="1.5" fill="#6e7681" />
 
     <!-- Top-k relevance score bars -->
-    <rect x="768" y="50" width="68" height="4" rx="2" fill="#21262d" />
-    <rect x="768" y="50" width="58" height="4" rx="2" fill="#3fb950" opacity="0.90" />
+    <rect x="768" y="84" width="66" height="4" rx="2" fill="#21262d" />
+    <rect x="768" y="84" width="56" height="4" rx="2" fill="#3fb950" opacity="0.90" />
 
-    <rect x="768" y="86" width="68" height="4" rx="2" fill="#21262d" />
-    <rect x="768" y="86" width="42" height="4" rx="2" fill="#2ea043" opacity="0.74" />
+    <rect x="768" y="118" width="66" height="4" rx="2" fill="#21262d" />
+    <rect x="768" y="118" width="40" height="4" rx="2" fill="#2ea043" opacity="0.74" />
 
-    <rect x="768" y="122" width="68" height="4" rx="2" fill="#21262d" />
-    <rect x="768" y="122" width="26" height="4" rx="2" fill="#8b949e" opacity="0.54" />
+    <rect x="768" y="152" width="66" height="4" rx="2" fill="#21262d" />
+    <rect x="768" y="152" width="24" height="4" rx="2" fill="#8b949e" opacity="0.54" />
 
-    <!-- Left typography block -->
-    <circle cx="44" cy="38.5" r="3" fill="#3fb950" />
-    <text x="56" y="42" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" letter-spacing="1.4">OPEN-SOURCE CONTRIBUTOR · @THECAPTAINUNIVERSE</text>
+    <!-- Left identity & positioning block -->
+    <text x="28" y="92" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.6">Captain Universe</text>
 
-    <text x="40" y="86" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="650" letter-spacing="-0.6">Captain Universe</text>
+    <text x="28" y="117" fill="#9198a1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500">CS student focused on Recommender Systems, IR, RAG &amp; LLM Agents.</text>
+    <text x="28" y="137" fill="#7d8590" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400">Working on retrieval math, numerical stability, and verified upstream fixes.</text>
 
-    <text x="40" y="113" fill="#9198a1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400">Recommender Systems · Information Retrieval · RAG &amp; LLM Agents</text>
+    <!-- Positioning pills matching impact board pill language -->
+    <g transform="translate(28, 152)">
+      <rect x="0" y="0" width="128" height="24" rx="12" fill="#1b2432" stroke="#2d3748" stroke-width="1" />
+      <circle cx="13" cy="12" r="2.8" fill="#3fb950" />
+      <text x="23" y="15.5" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">Retrieval Math</text>
 
-    <line x1="40" y1="128" x2="180" y2="128" stroke="#30363d" stroke-width="1" />
+      <rect x="136" y="0" width="158" height="24" rx="12" fill="#1b2432" stroke="#2d3748" stroke-width="1" />
+      <circle cx="149" cy="12" r="2.8" fill="#58a6ff" />
+      <text x="159" y="15.5" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">Numerical Stability</text>
 
-    <text x="40" y="146" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="400">Retrieval Math · Numerical Stability · Verified Upstream Fixes</text>
+      <rect x="302" y="0" width="154" height="24" rx="12" fill="#1b2432" stroke="#2d3748" stroke-width="1" />
+      <circle cx="315" cy="12" r="2.8" fill="#a371f7" />
+      <text x="325" y="15.5" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">Upstream Bug Fixes</text>
+    </g>
   </g>
 
-  <rect x="0.5" y="0.5" width="879" height="171" rx="12" fill="none" stroke="#30363d" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="879" height="195" rx="12" fill="none" stroke="#30363d" stroke-width="1" />
 </svg>

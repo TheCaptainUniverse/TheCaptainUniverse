@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 218" width="880" height="218" role="img" aria-labelledby="title-rs-dark desc-rs-dark">
+  <title id="title-rs-dark">Research &amp; Engineering — Focus &amp; Stack</title>
+  <desc id="desc-rs-dark">Dark-theme three-column precision dashboard card detailing Algorithms &amp; Research, AI Systems, and Engineering Stack.</desc>
+  <defs>
+    <clipPath id="rs-clip-dark">
+      <rect x="0.5" y="0.5" width="879" height="217" rx="12" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#rs-clip-dark)">
+    <!-- Base card -->
+    <rect x="0.5" y="0.5" width="879" height="217" rx="12" fill="#131922" />
+
+    <!-- Subtle top-right coordinate lattice -->
+    <g fill="#6e7681" opacity="0.22">
+      <circle cx="748" cy="22" r="1.1" /><circle cx="776" cy="22" r="1.1" /><circle cx="804" cy="22" r="1.1" /><circle cx="832" cy="22" r="1.1" /><circle cx="860" cy="22" r="1.1" />
+      <circle cx="748" cy="44" r="1.1" /><circle cx="776" cy="44" r="1.1" /><circle cx="804" cy="44" r="1.1" /><circle cx="832" cy="44" r="1.1" /><circle cx="860" cy="44" r="1.1" />
+    </g>
+
+    <!-- Header bar -->
+    <circle cx="36" cy="28" r="3.2" fill="#3fb950" />
+    <text x="49" y="32" fill="#9198a1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.2">RESEARCH &amp; ENGINEERING · FOCUS &amp; STACK</text>
+    <text x="850" y="32" text-anchor="end" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">3 TRACKS · RESEARCH → PRODUCTION</text>
+    <line x1="28" y1="46" x2="852" y2="46" stroke="#21262d" stroke-width="1" />
+
+    <!-- Column 1: Algorithms & Research -->
+    <g transform="translate(28, 58)">
+      <rect x="0" y="0" width="264" height="142" rx="8" fill="#161e29" stroke="#21262d" stroke-width="1" />
+      <circle cx="18" cy="21" r="3" fill="#3fb950" />
+      <text x="29" y="24.5" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.7">01 · ALGORITHMS &amp; RESEARCH</text>
+      <line x1="16" y1="35" x2="248" y2="35" stroke="#21262d" stroke-width="1" />
+
+      <circle cx="20" cy="54" r="2" fill="#6e7681" />
+      <text x="32" y="58" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">Recommender Systems</text>
+
+      <circle cx="20" cy="77" r="2" fill="#6e7681" />
+      <text x="32" y="81" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">Generative Retrieval</text>
+
+      <circle cx="20" cy="100" r="2" fill="#6e7681" />
+      <text x="32" y="104" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">Hybrid Search &amp; Ranking</text>
+
+      <circle cx="20" cy="123" r="2" fill="#6e7681" />
+      <text x="32" y="127" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">Evaluation Metrics</text>
+    </g>
+
+    <!-- Column 2: AI Systems -->
+    <g transform="translate(308, 58)">
+      <rect x="0" y="0" width="264" height="142" rx="8" fill="#161e29" stroke="#21262d" stroke-width="1" />
+      <circle cx="18" cy="21" r="3" fill="#58a6ff" />
+      <text x="29" y="24.5" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.7">02 · AI SYSTEMS</text>
+      <line x1="16" y1="35" x2="248" y2="35" stroke="#21262d" stroke-width="1" />
+
+      <circle cx="20" cy="54" r="2" fill="#6e7681" />
+      <text x="32" y="58" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">RAG Pipelines &amp; Chunking</text>
+
+      <circle cx="20" cy="77" r="2" fill="#6e7681" />
+      <text x="32" y="81" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">Vector &amp; HNSW Indexing</text>
+
+      <circle cx="20" cy="100" r="2" fill="#6e7681" />
+      <text x="32" y="104" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">Agent Memory Systems</text>
+
+      <circle cx="20" cy="123" r="2" fill="#6e7681" />
+      <text x="32" y="127" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">MCP Servers &amp; Tooling</text>
+    </g>
+
+    <!-- Column 3: Engineering Stack -->
+    <g transform="translate(588, 58)">
+      <rect x="0" y="0" width="264" height="142" rx="8" fill="#161e29" stroke="#21262d" stroke-width="1" />
+      <circle cx="18" cy="21" r="3" fill="#a371f7" />
+      <text x="29" y="24.5" fill="#a371f7" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.7">03 · ENGINEERING STACK</text>
+      <line x1="16" y1="35" x2="248" y2="35" stroke="#21262d" stroke-width="1" />
+
+      <!-- Row 1 -->
+      <rect x="16" y="46" width="72" height="24" rx="12" fill="#1b2432" stroke="#2d3748" stroke-width="1" />
+      <text x="52" y="61.5" text-anchor="middle" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">Python</text>
+
+      <rect x="96" y="46" width="78" height="24" rx="12" fill="#1b2432" stroke="#2d3748" stroke-width="1" />
+      <text x="135" y="61.5" text-anchor="middle" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">PyTorch</text>
+
+      <rect x="182" y="46" width="66" height="24" rx="12" fill="#1b2432" stroke="#2d3748" stroke-width="1" />
+      <text x="215" y="61.5" text-anchor="middle" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">NumPy</text>
+
+      <!-- Row 2 -->
+      <rect x="16" y="76" width="78" height="24" rx="12" fill="#1b2432" stroke="#2d3748" stroke-width="1" />
+      <text x="55" y="91.5" text-anchor="middle" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">DuckDB</text>
+
+      <rect x="102" y="76" width="68" height="24" rx="12" fill="#1b2432" stroke="#2d3748" stroke-width="1" />
+      <text x="136" y="91.5" text-anchor="middle" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">FAISS</text>
+
+      <rect x="178" y="76" width="70" height="24" rx="12" fill="#1b2432" stroke="#2d3748" stroke-width="1" />
+      <text x="213" y="91.5" text-anchor="middle" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">pytest</text>
+
+      <!-- Row 3 -->
+      <rect x="16" y="106" width="54" height="24" rx="12" fill="#1b2432" stroke="#2d3748" stroke-width="1" />
+      <text x="43" y="121.5" text-anchor="middle" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">uv</text>
+
+      <rect x="78" y="106" width="64" height="24" rx="12" fill="#1b2432" stroke="#2d3748" stroke-width="1" />
+      <text x="110" y="121.5" text-anchor="middle" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">ruff</text>
+
+      <text x="246" y="121.5" text-anchor="end" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10">repro · lint</text>
+    </g>
+  </g>
+
+  <rect x="0.5" y="0.5" width="879" height="217" rx="12" fill="none" stroke="#30363d" stroke-width="1" />
+</svg>

@@ -4,14 +4,7 @@
   <img alt="Captain Universe — Recommender Systems, Information Retrieval, RAG &amp; LLM Agents" src="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/banner-light.svg" width="100%" />
 </picture>
 
-<br />
-
-CS student focused on **Recommender Systems, Information Retrieval, RAG, and LLM Agent Systems**.  
-I work on retrieval math, numerical stability, indexing and chunking edge cases, and locally verified upstream bug fixes.
-
----
-
-### Selected Open-Source Contributions
+### Open-Source Impact
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/oss-board-dark.svg" />
@@ -19,20 +12,20 @@ I work on retrieval math, numerical stability, indexing and chunking edge cases,
   <img alt="Open-Source Contribution Impact Board — auto-synced daily" src="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/oss-board-light.svg" width="100%" />
 </picture>
 
-<br />
+### Selected Contributions
 
-| Area | Repository | Contribution |
-|---|---|---|
-| **IR & Search** | [terrier-org/pyterrier](https://github.com/terrier-org/pyterrier) | Preserve right-only queries in the `Concatenate` (`^`) operator ([#696](https://github.com/terrier-org/pyterrier/pull/696)) |
-| **IR & Search** | [neuml/txtai](https://github.com/neuml/txtai) | Guard empty scores and non-positive `maxscore` in `Normalize.default` ([#1971](https://github.com/neuml/txtai/pull/1971)) |
-| **IR & Search** | [chunkhound/chunkhound](https://github.com/chunkhound/chunkhound) | Preserve non-cosine HNSW metrics across DuckDB compaction in Rust & Python ([#704](https://github.com/chunkhound/chunkhound/pull/704)) |
-| **RAG & Memory** | [trustgraph-ai/trustgraph](https://github.com/trustgraph-ai/trustgraph) | Handle special token literals, empty multibyte slices & bounds in `TokenTextSplitter` ([#1436](https://github.com/trustgraph-ai/trustgraph/pull/1436)) |
-| **RAG & Memory** | [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) | Fix inverted knee sign (`x - y`) in DBSCAN k-distance `eps` estimation ([#2317](https://github.com/doobidoo/mcp-memory-service/pull/2317)) |
-| **LLM & Agents** | [gptme/gptme](https://github.com/gptme/gptme) | Validate effectiveness arm counters and overflow edge cases before scoring ([#7297](https://github.com/gptme/gptme/pull/7297)) |
-| **LLM & Agents** | [SearchSavior/OpenArc](https://github.com/SearchSavior/OpenArc) | Translate Qwen3-Coder boundary token IDs & detect prompt think state for streaming ([#225](https://github.com/SearchSavior/OpenArc/pull/225)) |
-| **RecSys & Eval** | [sb-ai-lab/RePlay](https://github.com/sb-ai-lab/RePlay) | Fix NDCG & MAP denominators for duplicate ground-truth items ([#105](https://github.com/sb-ai-lab/RePlay/pull/105) · [`34c8e90`](https://github.com/sb-ai-lab/RePlay/commit/34c8e9001e72bd9aad129b9d8aa5939392f9ae4e)) |
-| **RecSys & Eval** | [DataScienceUIBK/Rankify](https://github.com/DataScienceUIBK/Rankify) | Guard generation metrics against empty datasets and empty references ([#144](https://github.com/DataScienceUIBK/Rankify/pull/144)) |
-| **RecSys & Eval** | [OpenBMB/UltraEval-Audio](https://github.com/OpenBMB/UltraEval-Audio) | Enforce word boundaries in `ChoicesEval` and `MCQ` answer extraction ([#57](https://github.com/OpenBMB/UltraEval-Audio/pull/57)) |
+| Domain | Repository | Contribution | PR |
+|---|---|---|---:|
+| **IR & Search** | [terrier-org/pyterrier](https://github.com/terrier-org/pyterrier) | Preserve right-only queries in `Concatenate` (`^`) | [#696](https://github.com/terrier-org/pyterrier/pull/696) |
+| | [neuml/txtai](https://github.com/neuml/txtai) | Guard empty scores & non-positive `maxscore` in `Normalize` | [#1971](https://github.com/neuml/txtai/pull/1971) |
+| | [chunkhound/chunkhound](https://github.com/chunkhound/chunkhound) | Preserve non-cosine HNSW metrics in DuckDB compaction | [#704](https://github.com/chunkhound/chunkhound/pull/704) |
+| **RAG & Memory** | [trustgraph-ai/trustgraph](https://github.com/trustgraph-ai/trustgraph) | Fix special tokens, multibyte slices & overlap bounds | [#1436](https://github.com/trustgraph-ai/trustgraph/pull/1436) |
+| | [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) | Fix inverted knee sign (`x - y`) in DBSCAN `eps` estimate | [#2317](https://github.com/doobidoo/mcp-memory-service/pull/2317) |
+| **LLM & Agents** | [gptme/gptme](https://github.com/gptme/gptme) | Validate effectiveness arm counters before scoring | [#7297](https://github.com/gptme/gptme/pull/7297) |
+| | [SearchSavior/OpenArc](https://github.com/SearchSavior/OpenArc) | Map Qwen3-Coder token IDs & streaming think-state routing | [#225](https://github.com/SearchSavior/OpenArc/pull/225) |
+| **RecSys & Eval** | [sb-ai-lab/RePlay](https://github.com/sb-ai-lab/RePlay) | Fix NDCG / MAP denominators for duplicate ground truth | [#105](https://github.com/sb-ai-lab/RePlay/pull/105) · [`34c8e90`](https://github.com/sb-ai-lab/RePlay/commit/34c8e9001e72bd9aad129b9d8aa5939392f9ae4e) |
+| | [DataScienceUIBK/Rankify](https://github.com/DataScienceUIBK/Rankify) | Guard generation metrics against empty sets & references | [#144](https://github.com/DataScienceUIBK/Rankify/pull/144) |
+| | [OpenBMB/UltraEval-Audio](https://github.com/OpenBMB/UltraEval-Audio) | Enforce word boundaries in `ChoicesEval` & `MCQ` extraction | [#57](https://github.com/OpenBMB/UltraEval-Audio/pull/57) |
 
 <details>
 <summary>Recent merged PRs (<!-- MERGED_COUNT:START -->35<!-- MERGED_COUNT:END --> total)</summary>
@@ -49,20 +42,10 @@ I work on retrieval math, numerical stability, indexing and chunking edge cases,
 
 </details>
 
----
-
-### Focus & Stack
-
-- **Algorithms & Research**: Recommender Systems, Generative Retrieval, Hybrid Search, Evaluation Metrics
-- **AI Systems**: RAG Pipelines, Vector / HNSW Indexing, Agent Memory, MCP Servers
-- **Engineering**: Python, PyTorch, NumPy, DuckDB, FAISS, `uv`, `pytest`, `ruff`
-
----
-
-### Activity
+### Research & Engineering
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/output/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/output/github-snake.svg" />
-  <img alt="GitHub contribution grid snake animation" src="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/output/github-snake.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/research-stack-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/research-stack-light.svg" />
+  <img alt="Research &amp; Engineering — Algorithms &amp; Research, AI Systems, and Engineering Stack" src="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/research-stack-light.svg" width="100%" />
 </picture>
