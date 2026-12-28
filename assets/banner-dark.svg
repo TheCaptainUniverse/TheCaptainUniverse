@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 196" width="880" height="196" role="img" aria-labelledby="title-dark desc-dark">
-  <title id="title-dark">Captain Universe — Recommender Systems, Information Retrieval, RAG &amp; LLM Agents</title>
+  <title id="title-dark">Captain Universe — Software Engineering, Recommender Systems &amp; AI Agents</title>
   <desc id="desc-dark">Minimalist dark-theme identity header for Captain Universe in a precision dashboard aesthetic with a retrieval-ranking lattice motif.</desc>
   <defs>
     <clipPath id="banner-clip-dark">
@@ -11,81 +11,80 @@
     <!-- Unified precision dark card surface -->
     <rect x="0.5" y="0.5" width="879" height="195" rx="12" fill="#131922" />
 
-    <!-- Header bar matching Open-Source Impact board -->
-    <circle cx="36" cy="28" r="3.2" fill="#3fb950" />
-    <text x="49" y="32" fill="#9198a1" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.2">IDENTITY · @THECAPTAINUNIVERSE</text>
-    <text x="850" y="32" text-anchor="end" fill="#7d8590" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">SE · BACKEND · RECSYS · IR · RAG · AGENTS</text>
-    <line x1="28" y1="46" x2="852" y2="46" stroke="#21262d" stroke-width="1" />
+    <!-- Unified instrument header bar -->
+    <circle cx="36" cy="29" r="3.2" fill="#3fb950" />
+    <text x="49" y="33" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.2">IDENTITY · @THECAPTAINUNIVERSE</text>
+    <line x1="28" y1="48" x2="852" y2="48" stroke="#21262d" stroke-width="1" />
 
     <!-- Soft halo behind retrieval origin -->
-    <circle cx="628" cy="120" r="76" fill="#3fb950" opacity="0.045" />
-    <circle cx="628" cy="120" r="44" fill="#3fb950" opacity="0.06" />
+    <circle cx="628" cy="121" r="76" fill="#3fb950" opacity="0.045" />
+    <circle cx="628" cy="121" r="44" fill="#3fb950" opacity="0.06" />
 
     <!-- Right-side vector coordinate lattice -->
     <g fill="#6e7681" opacity="0.34">
-      <circle cx="548" cy="68" r="1.1" /><circle cx="588" cy="68" r="1.1" /><circle cx="628" cy="68" r="1.1" /><circle cx="668" cy="68" r="1.1" /><circle cx="708" cy="68" r="1.1" /><circle cx="748" cy="68" r="1.1" /><circle cx="788" cy="68" r="1.1" /><circle cx="828" cy="68" r="1.1" />
-      <circle cx="548" cy="94" r="1.1" /><circle cx="588" cy="94" r="1.1" /><circle cx="628" cy="94" r="1.1" /><circle cx="668" cy="94" r="1.1" /><circle cx="708" cy="94" r="1.1" /><circle cx="748" cy="94" r="1.1" /><circle cx="788" cy="94" r="1.1" /><circle cx="828" cy="94" r="1.1" />
-      <circle cx="548" cy="120" r="1.1" /><circle cx="588" cy="120" r="1.1" /><circle cx="668" cy="120" r="1.1" /><circle cx="708" cy="120" r="1.1" /><circle cx="788" cy="120" r="1.1" /><circle cx="828" cy="120" r="1.1" />
-      <circle cx="548" cy="146" r="1.1" /><circle cx="588" cy="146" r="1.1" /><circle cx="628" cy="146" r="1.1" /><circle cx="668" cy="146" r="1.1" /><circle cx="708" cy="146" r="1.1" /><circle cx="748" cy="146" r="1.1" /><circle cx="788" cy="146" r="1.1" /><circle cx="828" cy="146" r="1.1" />
-      <circle cx="548" cy="172" r="1.1" /><circle cx="588" cy="172" r="1.1" /><circle cx="628" cy="172" r="1.1" /><circle cx="668" cy="172" r="1.1" /><circle cx="708" cy="172" r="1.1" /><circle cx="748" cy="172" r="1.1" /><circle cx="788" cy="172" r="1.1" /><circle cx="828" cy="172" r="1.1" />
+      <circle cx="548" cy="69" r="1.1" /><circle cx="588" cy="69" r="1.1" /><circle cx="628" cy="69" r="1.1" /><circle cx="668" cy="69" r="1.1" /><circle cx="708" cy="69" r="1.1" /><circle cx="748" cy="69" r="1.1" /><circle cx="788" cy="69" r="1.1" /><circle cx="828" cy="69" r="1.1" />
+      <circle cx="548" cy="95" r="1.1" /><circle cx="588" cy="95" r="1.1" /><circle cx="628" cy="95" r="1.1" /><circle cx="668" cy="95" r="1.1" /><circle cx="708" cy="95" r="1.1" /><circle cx="748" cy="95" r="1.1" /><circle cx="788" cy="95" r="1.1" /><circle cx="828" cy="95" r="1.1" />
+      <circle cx="548" cy="121" r="1.1" /><circle cx="588" cy="121" r="1.1" /><circle cx="668" cy="121" r="1.1" /><circle cx="708" cy="121" r="1.1" /><circle cx="788" cy="121" r="1.1" /><circle cx="828" cy="121" r="1.1" />
+      <circle cx="548" cy="147" r="1.1" /><circle cx="588" cy="147" r="1.1" /><circle cx="628" cy="147" r="1.1" /><circle cx="668" cy="147" r="1.1" /><circle cx="708" cy="147" r="1.1" /><circle cx="748" cy="147" r="1.1" /><circle cx="788" cy="147" r="1.1" /><circle cx="828" cy="147" r="1.1" />
+      <circle cx="548" cy="173" r="1.1" /><circle cx="588" cy="173" r="1.1" /><circle cx="628" cy="173" r="1.1" /><circle cx="668" cy="173" r="1.1" /><circle cx="708" cy="173" r="1.1" /><circle cx="748" cy="173" r="1.1" /><circle cx="788" cy="173" r="1.1" /><circle cx="828" cy="173" r="1.1" />
     </g>
 
     <!-- Concentric nearest-neighbor retrieval rings -->
     <g fill="none" stroke="#6e7681" stroke-width="0.8" stroke-dasharray="2.5 4.5">
-      <circle cx="628" cy="120" r="34" opacity="0.44" />
-      <circle cx="628" cy="120" r="68" opacity="0.30" />
-      <circle cx="628" cy="120" r="102" opacity="0.18" />
+      <circle cx="628" cy="121" r="34" opacity="0.44" />
+      <circle cx="628" cy="121" r="68" opacity="0.30" />
+      <circle cx="628" cy="121" r="102" opacity="0.18" />
     </g>
 
     <!-- Retrieval curves to top-3 ranked candidates -->
-    <path d="M 636 117 C 676 106, 698 88, 742 86" fill="none" stroke="#3fb950" stroke-width="1.5" opacity="0.88" />
-    <path d="M 637 120 L 742 120" fill="none" stroke="#3fb950" stroke-width="1.25" opacity="0.54" />
-    <path d="M 636 123 C 676 134, 698 152, 742 154" fill="none" stroke="#8b949e" stroke-width="1.15" opacity="0.38" />
+    <path d="M 636 118 C 676 107, 698 89, 742 87" fill="none" stroke="#3fb950" stroke-width="1.5" opacity="0.88" />
+    <path d="M 637 121 L 742 121" fill="none" stroke="#3fb950" stroke-width="1.25" opacity="0.54" />
+    <path d="M 636 124 C 676 135, 698 153, 742 155" fill="none" stroke="#8b949e" stroke-width="1.15" opacity="0.38" />
 
     <!-- Query origin node -->
-    <circle cx="628" cy="120" r="10" fill="#3fb950" opacity="0.14" />
-    <circle cx="628" cy="120" r="5.5" fill="#131922" stroke="#3fb950" stroke-width="1.5" />
-    <circle cx="628" cy="120" r="2.2" fill="#3fb950" />
+    <circle cx="628" cy="121" r="10" fill="#3fb950" opacity="0.14" />
+    <circle cx="628" cy="121" r="5.5" fill="#131922" stroke="#3fb950" stroke-width="1.5" />
+    <circle cx="628" cy="121" r="2.2" fill="#3fb950" />
 
     <!-- Ranked candidate nodes -->
-    <circle cx="748" cy="86" r="4.8" fill="#131922" stroke="#3fb950" stroke-width="1.5" />
-    <circle cx="748" cy="86" r="2.1" fill="#3fb950" />
+    <circle cx="748" cy="87" r="4.8" fill="#131922" stroke="#3fb950" stroke-width="1.5" />
+    <circle cx="748" cy="87" r="2.1" fill="#3fb950" />
 
-    <circle cx="748" cy="120" r="4.3" fill="#131922" stroke="#2ea043" stroke-width="1.3" />
-    <circle cx="748" cy="120" r="1.8" fill="#2ea043" />
+    <circle cx="748" cy="121" r="4.3" fill="#131922" stroke="#2ea043" stroke-width="1.3" />
+    <circle cx="748" cy="121" r="1.8" fill="#2ea043" />
 
-    <circle cx="748" cy="154" r="3.8" fill="#131922" stroke="#6e7681" stroke-width="1.2" />
-    <circle cx="748" cy="154" r="1.5" fill="#6e7681" />
+    <circle cx="748" cy="155" r="3.8" fill="#131922" stroke="#6e7681" stroke-width="1.2" />
+    <circle cx="748" cy="155" r="1.5" fill="#6e7681" />
 
     <!-- Top-k relevance score bars -->
-    <rect x="768" y="84" width="66" height="4" rx="2" fill="#21262d" />
-    <rect x="768" y="84" width="56" height="4" rx="2" fill="#3fb950" opacity="0.90" />
+    <rect x="768" y="85" width="66" height="4" rx="2" fill="#21262d" />
+    <rect x="768" y="85" width="56" height="4" rx="2" fill="#3fb950" opacity="0.90" />
 
-    <rect x="768" y="118" width="66" height="4" rx="2" fill="#21262d" />
-    <rect x="768" y="118" width="40" height="4" rx="2" fill="#2ea043" opacity="0.74" />
+    <rect x="768" y="119" width="66" height="4" rx="2" fill="#21262d" />
+    <rect x="768" y="119" width="40" height="4" rx="2" fill="#2ea043" opacity="0.74" />
 
-    <rect x="768" y="152" width="66" height="4" rx="2" fill="#21262d" />
-    <rect x="768" y="152" width="24" height="4" rx="2" fill="#8b949e" opacity="0.54" />
+    <rect x="768" y="153" width="66" height="4" rx="2" fill="#21262d" />
+    <rect x="768" y="153" width="24" height="4" rx="2" fill="#8b949e" opacity="0.54" />
 
     <!-- Left identity & positioning block -->
     <text x="28" y="92" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.6">Captain Universe</text>
 
-    <text x="28" y="117" fill="#9198a1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500">Software Engineering student · Java Backend, RecSys, IR, RAG &amp; Agents.</text>
-    <text x="28" y="137" fill="#7d8590" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400">Bridging backend &amp; middleware systems with retrieval math &amp; verified fixes.</text>
+    <text x="28" y="117" fill="#b1bac4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500">Software Engineering · Recommender Systems · AI Agents</text>
+    <text x="28" y="137" fill="#9ca3af" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400">Building reliable retrieval algorithms and AI infrastructure.</text>
 
-    <!-- Positioning pills matching impact board pill language -->
+    <!-- Semantic tinted pills matching unified domain palette -->
     <g transform="translate(28, 152)">
-      <rect x="0" y="0" width="162" height="24" rx="12" fill="#1b2432" stroke="#2d3748" stroke-width="1" />
+      <rect x="0" y="0" width="160" height="24" rx="12" fill="#132a1e" stroke="#235133" stroke-width="1" />
       <circle cx="13" cy="12" r="2.8" fill="#3fb950" />
-      <text x="23" y="15.5" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">Backend &amp; Middleware</text>
+      <text x="23" y="15.5" fill="#7ee787" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">Backend &amp; Middleware</text>
 
-      <rect x="170" y="0" width="128" height="24" rx="12" fill="#1b2432" stroke="#2d3748" stroke-width="1" />
-      <circle cx="183" cy="12" r="2.8" fill="#58a6ff" />
-      <text x="193" y="15.5" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">Retrieval Math</text>
+      <rect x="168" y="0" width="152" height="24" rx="12" fill="#132238" stroke="#214672" stroke-width="1" />
+      <circle cx="181" cy="12" r="2.8" fill="#58a6ff" />
+      <text x="191" y="15.5" fill="#79c0ff" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">Retrieval &amp; Ranking</text>
 
-      <rect x="306" y="0" width="154" height="24" rx="12" fill="#1b2432" stroke="#2d3748" stroke-width="1" />
-      <circle cx="319" cy="12" r="2.8" fill="#a371f7" />
-      <text x="329" y="15.5" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">Upstream Bug Fixes</text>
+      <rect x="328" y="0" width="174" height="24" rx="12" fill="#231936" stroke="#47306e" stroke-width="1" />
+      <circle cx="341" cy="12" r="2.8" fill="#a371f7" />
+      <text x="351" y="15.5" fill="#d2a8ff" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="500">Open-Source Engineering</text>
     </g>
   </g>
 

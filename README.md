@@ -16,16 +16,16 @@
 
 | Domain | Repository | Contribution | PR |
 |---|---|---|---:|
-| **IR & Search** | [terrier-org/pyterrier](https://github.com/terrier-org/pyterrier) | Preserve right-only queries in `Concatenate` (`^`) | [#696](https://github.com/terrier-org/pyterrier/pull/696) |
-| | [neuml/txtai](https://github.com/neuml/txtai) | Guard empty scores & non-positive `maxscore` in `Normalize` | [#1971](https://github.com/neuml/txtai/pull/1971) |
-| | [chunkhound/chunkhound](https://github.com/chunkhound/chunkhound) | Preserve non-cosine HNSW metrics in DuckDB compaction | [#704](https://github.com/chunkhound/chunkhound/pull/704) |
-| **RAG & Memory** | [trustgraph-ai/trustgraph](https://github.com/trustgraph-ai/trustgraph) | Fix special tokens, multibyte slices & overlap bounds | [#1436](https://github.com/trustgraph-ai/trustgraph/pull/1436) |
-| | [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) | Fix inverted knee sign (`x - y`) in DBSCAN `eps` estimate | [#2317](https://github.com/doobidoo/mcp-memory-service/pull/2317) |
-| **LLM & Agents** | [gptme/gptme](https://github.com/gptme/gptme) | Validate effectiveness arm counters before scoring | [#7297](https://github.com/gptme/gptme/pull/7297) |
-| | [SearchSavior/OpenArc](https://github.com/SearchSavior/OpenArc) | Map Qwen3-Coder token IDs & streaming think-state routing | [#225](https://github.com/SearchSavior/OpenArc/pull/225) |
-| **RecSys & Eval** | [sb-ai-lab/RePlay](https://github.com/sb-ai-lab/RePlay) | Fix NDCG / MAP denominators for duplicate ground truth | [#105](https://github.com/sb-ai-lab/RePlay/pull/105) · [`34c8e90`](https://github.com/sb-ai-lab/RePlay/commit/34c8e9001e72bd9aad129b9d8aa5939392f9ae4e) |
-| | [DataScienceUIBK/Rankify](https://github.com/DataScienceUIBK/Rankify) | Guard generation metrics against empty sets & references | [#144](https://github.com/DataScienceUIBK/Rankify/pull/144) |
-| | [OpenBMB/UltraEval-Audio](https://github.com/OpenBMB/UltraEval-Audio) | Enforce word boundaries in `ChoicesEval` & `MCQ` extraction | [#57](https://github.com/OpenBMB/UltraEval-Audio/pull/57) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/dot-green-dark.svg" /><img src="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/dot-green-light.svg" width="9" height="9" alt="" /></picture> **IR & Search** | [pyterrier](https://github.com/terrier-org/pyterrier) | Preserve right-only queries in `Concatenate` (`^`) | [#696](https://github.com/terrier-org/pyterrier/pull/696) |
+| | [txtai](https://github.com/neuml/txtai) | Guard empty scores & non-positive `maxscore` in `Normalize` | [#1971](https://github.com/neuml/txtai/pull/1971) |
+| | [chunkhound](https://github.com/chunkhound/chunkhound) | Preserve non-cosine HNSW metrics in DuckDB compaction | [#704](https://github.com/chunkhound/chunkhound/pull/704) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/dot-blue-dark.svg" /><img src="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/dot-blue-light.svg" width="9" height="9" alt="" /></picture> **RAG & Memory** | [trustgraph](https://github.com/trustgraph-ai/trustgraph) | Fix special tokens, multibyte slices & overlap bounds | [#1436](https://github.com/trustgraph-ai/trustgraph/pull/1436) |
+| | [mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) | Fix inverted knee sign (`x - y`) in DBSCAN `eps` estimate | [#2317](https://github.com/doobidoo/mcp-memory-service/pull/2317) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/dot-purple-dark.svg" /><img src="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/dot-purple-light.svg" width="9" height="9" alt="" /></picture> **LLM & Agents** | [gptme](https://github.com/gptme/gptme) | Validate effectiveness arm counters before scoring | [#7297](https://github.com/gptme/gptme/pull/7297) |
+| | [OpenArc](https://github.com/SearchSavior/OpenArc) | Map Qwen3-Coder token IDs & streaming think-state routing | [#225](https://github.com/SearchSavior/OpenArc/pull/225) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/dot-amber-dark.svg" /><img src="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/dot-amber-light.svg" width="9" height="9" alt="" /></picture> **RecSys & Eval** | [RePlay](https://github.com/sb-ai-lab/RePlay) | Fix NDCG / MAP denominators for duplicate ground truth | [#105](https://github.com/sb-ai-lab/RePlay/pull/105) |
+| | [Rankify](https://github.com/DataScienceUIBK/Rankify) | Guard generation metrics against empty sets & references | [#144](https://github.com/DataScienceUIBK/Rankify/pull/144) |
+| | [UltraEval-Audio](https://github.com/OpenBMB/UltraEval-Audio) | Enforce word boundaries in `ChoicesEval` & `MCQ` extraction | [#57](https://github.com/OpenBMB/UltraEval-Audio/pull/57) |
 
 <details>
 <summary>Recent merged PRs (<!-- MERGED_COUNT:START -->35<!-- MERGED_COUNT:END --> total)</summary>

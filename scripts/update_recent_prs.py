@@ -84,8 +84,9 @@ THEMES: dict[str, dict[str, str]] = {
         "border": "#30363d",
         "divider": "#21262d",
         "text_primary": "#f0f6fc",
-        "text_secondary": "#9198a1",
-        "text_muted": "#7d8590",
+        "text_eyebrow": "#c9d1d9",
+        "text_secondary": "#b1bac4",
+        "text_muted": "#9ca3af",
         "dot_grid": "#6e7681",
         "green": "#3fb950",
         "blue": "#58a6ff",
@@ -100,8 +101,9 @@ THEMES: dict[str, dict[str, str]] = {
         "border": "#d0d7de",
         "divider": "#dce2e8",
         "text_primary": "#1f2328",
-        "text_secondary": "#57606a",
-        "text_muted": "#6e7781",
+        "text_eyebrow": "#24292f",
+        "text_secondary": "#32383f",
+        "text_muted": "#424a53",
         "dot_grid": "#8c959f",
         "green": "#1a7f37",
         "blue": "#0969da",
@@ -406,10 +408,10 @@ def render_impact_board_svg(
     </g>
 
     <!-- Header bar -->
-    <circle class="pulse-ring" cx="36" cy="30" r="4" fill="{t["green"]}" />
-    <circle cx="36" cy="30" r="3.2" fill="{t["green"]}" />
-    <text x="49" y="34" fill="{t["text_secondary"]}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.2">OPEN-SOURCE IMPACT · AUTO-SYNCED</text>
-    <text x="850" y="34" text-anchor="end" fill="{t["text_muted"]}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">{latest_text}</text>
+    <circle class="pulse-ring" cx="36" cy="29" r="4" fill="{t["green"]}" />
+    <circle cx="36" cy="29" r="3.2" fill="{t["green"]}" />
+    <text x="49" y="33" fill="{t["text_eyebrow"]}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.2">OPEN-SOURCE IMPACT · AUTO-SYNCED</text>
+    <text x="852" y="33" text-anchor="end" fill="{t["text_muted"]}" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">{latest_text}</text>
 
     <line x1="28" y1="48" x2="852" y2="48" stroke="{t["divider"]}" stroke-width="1" />
 
