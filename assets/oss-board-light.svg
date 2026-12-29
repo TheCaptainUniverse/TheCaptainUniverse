@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 248" width="880" height="248" role="img" aria-labelledby="title-light desc-light">
-  <title id="title-light">Open-Source Impact Board — 35 Merged PRs across 32 Repos (53.2k+ Stars)</title>
+  <title id="title-light">Open-Source Impact Board — 38 Merged PRs across 35 Repos (55.9k+ Stars)</title>
   <desc id="desc-light">Auto-synced open-source contribution impact board showing merged upstream PRs, repository reach, domain breakdown, and top contributed repositories.</desc>
   <defs>
     <clipPath id="board-clip-light">
@@ -24,7 +24,7 @@
       }
       @keyframes marqueeScroll {
         0% { transform: translateX(0px); }
-        100% { transform: translateX(-2434px); }
+        100% { transform: translateX(-2516px); }
       }
       .pulse-ring {
         transform-box: fill-box;
@@ -32,7 +32,7 @@
         animation: pulseRing 2.4s ease-out infinite;
       }
       .ticker-track {
-        animation: marqueeScroll 39s linear infinite;
+        animation: marqueeScroll 41s linear infinite;
       }
     </style>
   </defs>
@@ -51,28 +51,28 @@
     <circle class="pulse-ring" cx="36" cy="29" r="4" fill="#1a7f37" />
     <circle cx="36" cy="29" r="3.2" fill="#1a7f37" />
     <text x="49" y="33" fill="#24292f" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.2">OPEN-SOURCE IMPACT · AUTO-SYNCED</text>
-    <text x="852" y="33" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">LATEST MERGED: SAGE #407 · 2026-12-28</text>
+    <text x="852" y="33" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">LATEST MERGED: AGENTIC-GRAPHRAG #297 · 2026-12-29</text>
 
     <line x1="28" y1="48" x2="852" y2="48" stroke="#dce2e8" stroke-width="1" />
 
     <!-- 3 KPI Cards -->
     <g transform="translate(28, 60)">
       <rect x="0" y="0" width="264" height="66" rx="8" fill="#ffffff" stroke="#dce2e8" stroke-width="1" />
-      <text x="16" y="34" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700">35</text>
+      <text x="16" y="34" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700">38</text>
       <text x="54" y="32" fill="#1a7f37" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600">+5 today</text>
       <text x="16" y="54" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" letter-spacing="0.6">MERGED UPSTREAM PRS</text>
     </g>
 
     <g transform="translate(308, 60)">
       <rect x="0" y="0" width="264" height="66" rx="8" fill="#ffffff" stroke="#dce2e8" stroke-width="1" />
-      <text x="16" y="34" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700">32</text>
+      <text x="16" y="34" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700">35</text>
       <text x="54" y="32" fill="#0969da" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">distinct repos</text>
       <text x="16" y="54" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" letter-spacing="0.6">UPSTREAM REPOSITORIES</text>
     </g>
 
     <g transform="translate(588, 60)">
       <rect x="0" y="0" width="264" height="66" rx="8" fill="#ffffff" stroke="#dce2e8" stroke-width="1" />
-      <text x="16" y="34" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700">53.2k+</text>
+      <text x="16" y="34" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700">55.9k+</text>
       <text x="108" y="32" fill="#9a6700" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600">★ reach</text>
       <text x="16" y="54" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" letter-spacing="0.6">COMBINED REPO STARS</text>
     </g>
@@ -80,20 +80,20 @@
     <!-- Domain breakdown stacked bar -->
     <g transform="translate(28, 142)">
       <rect x="0" y="0" width="824" height="8" rx="4" fill="#dce2e8" />
-      <rect x="0" y="0" width="279" height="8" rx="4" fill="#0969da" />
-      <rect x="283" y="0" width="254" height="8" rx="2" fill="#8250df" />
-      <rect x="541" y="0" width="178" height="8" rx="2" fill="#1a7f37" />
-      <rect x="723" y="0" width="101" height="8" rx="4" fill="#9a6700" />
+      <rect x="0" y="0" width="278" height="8" rx="4" fill="#0969da" />
+      <rect x="282" y="0" width="255" height="8" rx="2" fill="#8250df" />
+      <rect x="541" y="0" width="162" height="8" rx="2" fill="#1a7f37" />
+      <rect x="707" y="0" width="117" height="8" rx="4" fill="#9a6700" />
 
       <!-- Legend -->
       <circle cx="6" cy="26" r="3.5" fill="#0969da" />
-      <text x="16" y="30" fill="#32383f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">RAG &amp; Memory (11)</text>
+      <text x="16" y="30" fill="#32383f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">RAG &amp; Memory (12)</text>
       <circle cx="176" cy="26" r="3.5" fill="#8250df" />
-      <text x="186" y="30" fill="#32383f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">LLM &amp; Agents (10)</text>
+      <text x="186" y="30" fill="#32383f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">LLM &amp; Agents (11)</text>
       <circle cx="346" cy="26" r="3.5" fill="#1a7f37" />
       <text x="356" y="30" fill="#32383f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">IR &amp; Search (7)</text>
       <circle cx="492" cy="26" r="3.5" fill="#9a6700" />
-      <text x="502" y="30" fill="#32383f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">RecSys &amp; Eval (4)</text>
+      <text x="502" y="30" fill="#32383f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">RecSys &amp; Eval (5)</text>
 
       <text x="824" y="30" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">SYNCED DAILY VIA GITHUB ACTIONS</text>
     </g>
@@ -151,16 +151,16 @@
           <text x="155" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 1.9k</text>
         </g>
         <g transform="translate(1285, 0)">
-          <rect x="0" y="0" width="146" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
-          <circle cx="14" cy="14" r="3.2" fill="#8250df" />
-          <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">unifi-mcp</text>
-          <text x="135" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 1.5k</text>
-        </g>
-        <g transform="translate(1441, 0)">
           <rect x="0" y="0" width="139" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
           <circle cx="14" cy="14" r="3.2" fill="#8250df" />
           <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">AgenticX</text>
           <text x="128" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 1.5k</text>
+        </g>
+        <g transform="translate(1434, 0)">
+          <rect x="0" y="0" width="146" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
+          <circle cx="14" cy="14" r="3.2" fill="#8250df" />
+          <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">unifi-mcp</text>
+          <text x="135" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 1.5k</text>
         </g>
         <g transform="translate(1590, 0)">
           <rect x="0" y="0" width="118" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
@@ -175,124 +175,124 @@
           <text x="141" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 1.5k</text>
         </g>
         <g transform="translate(1880, 0)">
+          <rect x="0" y="0" width="207" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
+          <circle cx="14" cy="14" r="3.2" fill="#8250df" />
+          <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">jupyter-mcp-server</text>
+          <text x="196" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 1.4k</text>
+        </g>
+        <g transform="translate(2097, 0)">
           <rect x="0" y="0" width="112" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
           <circle cx="14" cy="14" r="3.2" fill="#8250df" />
           <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">Sage</text>
           <text x="101" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 1.2k</text>
         </g>
-        <g transform="translate(2002, 0)">
+        <g transform="translate(2219, 0)">
           <rect x="0" y="0" width="125" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
           <circle cx="14" cy="14" r="3.2" fill="#1a7f37" />
           <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">pdfctx</text>
           <text x="114" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 1.2k</text>
         </g>
-        <g transform="translate(2137, 0)">
+        <g transform="translate(2354, 0)">
           <rect x="0" y="0" width="152" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
-          <circle cx="14" cy="14" r="3.2" fill="#0969da" />
-          <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">SkillCorpus</text>
-          <text x="141" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 725</text>
-        </g>
-        <g transform="translate(2299, 0)">
-          <rect x="0" y="0" width="125" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
           <circle cx="14" cy="14" r="3.2" fill="#9a6700" />
-          <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">Rankify</text>
-          <text x="114" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 684</text>
+          <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">Tracely-ai</text>
+          <text x="141" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 1.1k</text>
         </g>
-        <g transform="translate(2434, 0)">
+        <g transform="translate(2516, 0)">
           <rect x="0" y="0" width="125" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
           <circle cx="14" cy="14" r="3.2" fill="#1a7f37" />
           <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">txtai</text>
           <text x="114" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 13.9k</text>
         </g>
-        <g transform="translate(2569, 0)">
+        <g transform="translate(2651, 0)">
           <rect x="0" y="0" width="118" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
           <circle cx="14" cy="14" r="3.2" fill="#8250df" />
           <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">gptme</text>
           <text x="107" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 4.6k</text>
         </g>
-        <g transform="translate(2697, 0)">
+        <g transform="translate(2779, 0)">
           <rect x="0" y="0" width="166" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
           <circle cx="14" cy="14" r="3.2" fill="#9a6700" />
           <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">OpenBiliClaw</text>
           <text x="155" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 4.0k</text>
         </g>
-        <g transform="translate(2873, 0)">
+        <g transform="translate(2955, 0)">
           <rect x="0" y="0" width="132" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
           <circle cx="14" cy="14" r="3.2" fill="#0969da" />
           <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">camelot</text>
           <text x="121" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 3.9k</text>
         </g>
-        <g transform="translate(3015, 0)">
+        <g transform="translate(3097, 0)">
           <rect x="0" y="0" width="152" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
           <circle cx="14" cy="14" r="3.2" fill="#0969da" />
           <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">trustgraph</text>
           <text x="141" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 3.7k</text>
         </g>
-        <g transform="translate(3177, 0)">
+        <g transform="translate(3259, 0)">
           <rect x="0" y="0" width="139" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
           <circle cx="14" cy="14" r="3.2" fill="#0969da" />
           <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">FlashRAG</text>
           <text x="128" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 3.6k</text>
         </g>
-        <g transform="translate(3326, 0)">
+        <g transform="translate(3408, 0)">
           <rect x="0" y="0" width="207" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
           <circle cx="14" cy="14" r="3.2" fill="#0969da" />
           <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">mcp-memory-service</text>
           <text x="196" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 2.2k</text>
         </g>
-        <g transform="translate(3543, 0)">
+        <g transform="translate(3625, 0)">
           <rect x="0" y="0" width="166" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
           <circle cx="14" cy="14" r="3.2" fill="#8250df" />
           <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">hermes-hudui</text>
           <text x="155" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 1.9k</text>
         </g>
-        <g transform="translate(3719, 0)">
-          <rect x="0" y="0" width="146" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
-          <circle cx="14" cy="14" r="3.2" fill="#8250df" />
-          <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">unifi-mcp</text>
-          <text x="135" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 1.5k</text>
-        </g>
-        <g transform="translate(3875, 0)">
+        <g transform="translate(3801, 0)">
           <rect x="0" y="0" width="139" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
           <circle cx="14" cy="14" r="3.2" fill="#8250df" />
           <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">AgenticX</text>
           <text x="128" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 1.5k</text>
         </g>
-        <g transform="translate(4024, 0)">
+        <g transform="translate(3950, 0)">
+          <rect x="0" y="0" width="146" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
+          <circle cx="14" cy="14" r="3.2" fill="#8250df" />
+          <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">unifi-mcp</text>
+          <text x="135" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 1.5k</text>
+        </g>
+        <g transform="translate(4106, 0)">
           <rect x="0" y="0" width="118" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
           <circle cx="14" cy="14" r="3.2" fill="#8250df" />
           <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">npcpy</text>
           <text x="107" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 1.5k</text>
         </g>
-        <g transform="translate(4152, 0)">
+        <g transform="translate(4234, 0)">
           <rect x="0" y="0" width="152" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
           <circle cx="14" cy="14" r="3.2" fill="#1a7f37" />
           <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">chunkhound</text>
           <text x="141" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 1.5k</text>
         </g>
-        <g transform="translate(4314, 0)">
+        <g transform="translate(4396, 0)">
+          <rect x="0" y="0" width="207" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
+          <circle cx="14" cy="14" r="3.2" fill="#8250df" />
+          <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">jupyter-mcp-server</text>
+          <text x="196" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 1.4k</text>
+        </g>
+        <g transform="translate(4613, 0)">
           <rect x="0" y="0" width="112" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
           <circle cx="14" cy="14" r="3.2" fill="#8250df" />
           <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">Sage</text>
           <text x="101" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 1.2k</text>
         </g>
-        <g transform="translate(4436, 0)">
+        <g transform="translate(4735, 0)">
           <rect x="0" y="0" width="125" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
           <circle cx="14" cy="14" r="3.2" fill="#1a7f37" />
           <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">pdfctx</text>
           <text x="114" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 1.2k</text>
         </g>
-        <g transform="translate(4571, 0)">
+        <g transform="translate(4870, 0)">
           <rect x="0" y="0" width="152" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
-          <circle cx="14" cy="14" r="3.2" fill="#0969da" />
-          <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">SkillCorpus</text>
-          <text x="141" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 725</text>
-        </g>
-        <g transform="translate(4733, 0)">
-          <rect x="0" y="0" width="125" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
           <circle cx="14" cy="14" r="3.2" fill="#9a6700" />
-          <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">Rankify</text>
-          <text x="114" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 684</text>
+          <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">Tracely-ai</text>
+          <text x="141" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 1.1k</text>
         </g>
         </g>
       </g>

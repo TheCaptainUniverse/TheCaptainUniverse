@@ -30,14 +30,14 @@
 <!-- SELECTED_PRS:END -->
 
 <details>
-<summary>Recent merged PRs (<!-- MERGED_COUNT:START -->35<!-- MERGED_COUNT:END --> total)</summary>
+<summary>Recent merged PRs (<!-- MERGED_COUNT:START -->38<!-- MERGED_COUNT:END --> total)</summary>
 
 <!-- RECENT_PRS:START -->
+- `2026-12-29` — [**ontogr/agentic-graphrag#297**](https://github.com/ontogr/agentic-graphrag/pull/297): fix(cypher): reject trailing newlines in identifiers and simplify filter_clause
+- `2026-12-29` — [**Jwuthri/Tracely-ai#175**](https://github.com/Jwuthri/Tracely-ai/pull/175): fix(spans): clamp negative limit across ClickHouse and Postgres readers
+- `2026-12-28` — [**datalayer/jupyter-mcp-server#548**](https://github.com/datalayer/jupyter-mcp-server/pull/548): fix(tools): validate negative cell_index and read_notebook bounds
 - `2026-12-28` — [**ZHangZHengEric/Sage#407**](https://github.com/ZHangZHengEric/Sage/pull/407): fix(tool): validate apply_patch move_to destination paths
 - `2026-12-28` — [**joeynyc/hermes-hudui#108**](https://github.com/joeynyc/hermes-hudui/pull/108): fix(redactor): redact URLs before emails and replace repeated matches per span
-- `2026-12-28` — [**RUC-NLPIR/FlashRAG#305**](https://github.com/RUC-NLPIR/FlashRAG/pull/305): fix(evaluator): handle empty golden_answers lists in ROUGE and BLEU
-- `2026-12-28` — [**NPC-Worldwide/npcpy#518**](https://github.com/NPC-Worldwide/npcpy/pull/518): fix(memory): guard zero-norm doc embeddings and non-positive top_k
-- `2026-12-27` — [**stevereiner/flexible-graphrag#26**](https://github.com/stevereiner/flexible-graphrag/pull/26): fix(retrieval): guard score fusion and source ranking against non-finite scores
 <!-- RECENT_PRS:END -->
 
 [View all merged PRs →](https://github.com/search?q=is%3Apr+is%3Amerged+author%3ATheCaptainUniverse&type=pullrequests)
