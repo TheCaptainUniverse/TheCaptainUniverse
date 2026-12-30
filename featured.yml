@@ -1,94 +1,134 @@
-# Curated portfolio entries rendered into README.md -> Selected Contributions.
-# Edit this file to add, reorder, or hide entries (`featured: false`).
-# GitHub Actions automatically syncs live repo stars, links, and table formatting.
-# Tip: run `python scripts/update_recent_prs.py --suggest` to score new merged PR candidates.
+# Hybrid portfolio config for README.md -> Selected Contributions.
+#
+# How it works:
+# - Entries with `pinned: true` are always kept in their domain (e.g. flagship fixes or
+#   upstream GitLab merges like RePlay #105 that GitHub's `is:merged` search cannot see).
+# - Remaining slots in each domain (3 per domain, 12 total) are automatically filled daily
+#   by `scripts/update_recent_prs.py` from live merged PRs ranked by stars, technical depth,
+#   bug severity, and recency.
+# - Entries with `pinned: false` act as curated highlight/domain overrides whenever that PR
+#   is dynamically selected.
+# - Set `exclude: true` on a repo or PR to keep it out of Selected Contributions.
 
-- repo: terrier-org/pyterrier
-  pr: 696
-  domain: ir
-  highlight: Preserve right-only queries in `Concatenate` (`^`)
-  tags:
-    - Query Operator
-    - Relational Algebra
-  featured: true
+# --- Pinned flagship entries (1-2 per domain) ---
 
 - repo: neuml/txtai
   pr: 1971
   domain: ir
   highlight: Guard empty scores & non-positive `maxscore` in `Normalize`
-  tags:
-    - Numerical Stability
-    - Score Normalization
+  pinned: true
   featured: true
 
-- repo: chunkhound/chunkhound
-  pr: 704
+- repo: terrier-org/pyterrier
+  pr: 696
   domain: ir
-  highlight: Preserve non-cosine HNSW metrics in DuckDB compaction
-  tags:
-    - HNSW Indexing
-    - Rust & Python
+  highlight: Preserve right-only queries in `Concatenate` (`^`)
+  pinned: true
   featured: true
 
 - repo: trustgraph-ai/trustgraph
   pr: 1436
   domain: rag
   highlight: Fix special tokens, multibyte slices & overlap bounds
-  tags:
-    - Tokenization
-    - Chunking Robustness
-  featured: true
-
-- repo: doobidoo/mcp-memory-service
-  pr: 2317
-  domain: rag
-  highlight: Fix inverted knee sign (`x - y`) in DBSCAN `eps` estimate
-  tags:
-    - Clustering Math
-    - Agent Memory
+  pinned: true
   featured: true
 
 - repo: gptme/gptme
   pr: 7297
   domain: agents
   highlight: Validate effectiveness arm counters before scoring
-  tags:
-    - Bandit Scoring
-    - Input Validation
-  featured: true
-
-- repo: SearchSavior/OpenArc
-  pr: 225
-  domain: agents
-  highlight: Map Qwen3-Coder token IDs & streaming think-state routing
-  tags:
-    - Streaming Parser
-    - Tool Calling
+  pinned: true
   featured: true
 
 - repo: sb-ai-lab/RePlay
   pr: 105
   domain: recsys
   highlight: Fix NDCG / MAP denominators for duplicate ground truth
-  tags:
-    - Evaluation Metrics
-    - Mathematical Correctness
+  pinned: true
+  featured: true
+
+# --- Curated highlight overrides (used automatically when dynamically selected) ---
+
+- repo: ssrajadh/sentrysearch
+  pr: 112
+  domain: ir
+  highlight: Align dedupe embeddings with sorted hits & guard `n_results`
+  pinned: false
+  featured: true
+
+- repo: chunkhound/chunkhound
+  pr: 704
+  domain: ir
+  highlight: Preserve non-cosine HNSW metrics in DuckDB compaction
+  pinned: false
+  featured: true
+
+- repo: RUC-NLPIR/FlashRAG
+  pr: 305
+  domain: rag
+  highlight: Guard ROUGE / BLEU metrics against empty references
+  pinned: false
+  featured: true
+
+- repo: camelot-dev/camelot
+  pr: 943
+  domain: rag
+  highlight: Fix download temp-file leaks & empty table joints in `scale_image`
+  pinned: false
+  featured: true
+
+- repo: doobidoo/mcp-memory-service
+  pr: 2317
+  domain: rag
+  highlight: Fix inverted knee sign (`x - y`) in DBSCAN `eps` estimate
+  pinned: false
+  featured: true
+
+- repo: blazickjp/arxiv-mcp-server
+  pr: 317
+  domain: agents
+  highlight: Normalize naive & aware timestamps to UTC in alert checks
+  pinned: false
+  featured: true
+
+- repo: joeynyc/hermes-hudui
+  pr: 108
+  domain: agents
+  highlight: Redact URLs before emails & replace repeated matches per span
+  pinned: false
+  featured: true
+
+- repo: SearchSavior/OpenArc
+  pr: 225
+  domain: agents
+  highlight: Map Qwen3-Coder token IDs & streaming think-state routing
+  pinned: false
+  featured: true
+
+- repo: whiteguo233/OpenBiliClaw
+  pr: 378
+  domain: recsys
+  highlight: Fix `datetime` parsing & temporal ranking `score_multiplier`
+  pinned: false
+  featured: true
+
+- repo: Jwuthri/Tracely-ai
+  pr: 175
+  domain: recsys
+  highlight: Clamp negative `limit` across ClickHouse & Postgres readers
+  pinned: false
   featured: true
 
 - repo: DataScienceUIBK/Rankify
   pr: 144
   domain: recsys
   highlight: Guard generation metrics against empty sets & references
-  tags:
-    - Evaluation Metrics
-    - Edge-Case Safety
+  pinned: false
   featured: true
 
 - repo: OpenBMB/UltraEval-Audio
   pr: 57
   domain: recsys
   highlight: Enforce word boundaries in `ChoicesEval` & `MCQ` extraction
-  tags:
-    - Answer Extraction
-    - Benchmark Accuracy
+  pinned: false
   featured: true

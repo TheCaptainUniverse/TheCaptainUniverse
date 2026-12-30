@@ -58,12 +58,21 @@ DOMAIN_NAME_TO_KEY: dict[str, str] = {
     "RecSys & Eval": "recsys",
 }
 
+# Per-domain row quota in README -> Selected Contributions
+SELECTED_PER_DOMAIN: dict[str, int] = {
+    "ir": 3,
+    "rag": 3,
+    "agents": 3,
+    "recsys": 3,
+}
+
 # Explicit domain overrides for repositories already contributed to;
 # any newly merged repo falls back to keyword classification below.
 REPO_DOMAIN_OVERRIDES: dict[str, str] = {
     "neuml/txtai": "IR & Search",
     "terrier-org/pyterrier": "IR & Search",
     "chunkhound/chunkhound": "IR & Search",
+    "ssrajadh/sentrysearch": "IR & Search",
     "StanislavV01/pdfctx": "IR & Search",
     "Jatin-Roopchandani/LORE": "IR & Search",
     "benmaster82/Kwipu": "IR & Search",
@@ -77,12 +86,16 @@ REPO_DOMAIN_OVERRIDES: dict[str, str] = {
     "schmitech/orbit": "RAG & Memory",
     "linagora/openrag": "RAG & Memory",
     "stevereiner/flexible-graphrag": "RAG & Memory",
+    "ontogr/agentic-graphrag": "RAG & Memory",
     "jztan/pdf-mcp": "RAG & Memory",
     "wzxsdf/DeepRAG": "RAG & Memory",
     "gptme/gptme": "LLM & Agents",
+    "blazickjp/arxiv-mcp-server": "LLM & Agents",
     "joeynyc/hermes-hudui": "LLM & Agents",
     "DemonDamon/AgenticX": "LLM & Agents",
     "NPC-Worldwide/npcpy": "LLM & Agents",
+    "datalayer/jupyter-mcp-server": "LLM & Agents",
+    "bubbuild/bub": "LLM & Agents",
     "sirkirby/unifi-mcp": "LLM & Agents",
     "ZHangZHengEric/Sage": "LLM & Agents",
     "SearchSavior/OpenArc": "LLM & Agents",
@@ -90,6 +103,7 @@ REPO_DOMAIN_OVERRIDES: dict[str, str] = {
     "datawhalechina/self-harness": "LLM & Agents",
     "attenlabs/hotato": "LLM & Agents",
     "whiteguo233/OpenBiliClaw": "RecSys & Eval",
+    "Jwuthri/Tracely-ai": "RecSys & Eval",
     "DataScienceUIBK/Rankify": "RecSys & Eval",
     "OpenBMB/UltraEval-Audio": "RecSys & Eval",
     "phonism/genrec": "RecSys & Eval",
@@ -186,7 +200,7 @@ def load_featured_config(path: Path = FEATURED_PATH) -> list[dict]:
                 clean = _strip_quotes(val)
                 if key == "pr":
                     current[key] = int(clean)
-                elif key == "featured":
+                elif key in ("featured", "pinned", "exclude"):
                     current[key] = clean.lower() == "true"
                 else:
                     current[key] = clean
@@ -297,12 +311,32 @@ def _format_combined_stars(count: int) -> str:
     return f"{count}+"
 
 
+CONVENTIONAL_PREFIX_RE = re.compile(
+    r"^(?:fix|feat|perf|refactor|chore|docs|test|build|ci)(?:\([^)]*\))?!?:\s*",
+    re.IGNORECASE,
+)
+
+
 def _clean_title(title: str, max_len: int = 92) -> str:
     collapsed = " ".join(title.split())
     escaped = collapsed.replace("<", "&lt;").replace(">", "&gt;")
     if len(escaped) > max_len:
         escaped = escaped[: max_len - 1].rstrip() + "…"
     return escaped
+
+
+def _format_auto_highlight(title: str, max_len: int = 64) -> str:
+    """Turn a raw PR title into a concise, table-ready highlight."""
+    cleaned = CONVENTIONAL_PREFIX_RE.sub("", " ".join(title.split())).strip()
+    cleaned = cleaned.replace("|", "/").replace("<", "&lt;").replace(">", "&gt;")
+    if cleaned and cleaned[0].islower():
+        cleaned = cleaned[0].upper() + cleaned[1:]
+    if len(cleaned) <= max_len:
+        return cleaned
+    cut = cleaned[: max_len - 1]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(" ,;:-") + "…"
 
 
 def format_pr_lines(items: list[dict]) -> str:
@@ -355,87 +389,204 @@ def format_selected_table(
     return "\n".join(rows)
 
 
+def _score_pr_item(
+    item: dict,
+    repo_meta: dict[str, dict],
+    now: datetime,
+    domain_override: str | None = None,
+) -> dict:
+    """Score a merged PR across impact, technical depth, severity, and recency."""
+    depth_keywords = (
+        "hnsw", "compaction", "kmeans", "dbscan", "ndcg", "map", "rrf", "bm25",
+        "bipartite", "matching", "sigmoid", "overflow", "normalization", "streaming",
+        "token", "multibyte", "cypher", "fts5", "bom", "utf-8", "redactor", "apply_patch",
+        "dedupe", "embedding", "fuzzy", "window", "timestamp", "utc", "clickhouse",
+        "postgres", "clamp", "rouge", "bleu", "bandit", "concatenate", "temporal",
+    )
+    severity_keywords = (
+        "crash", "overflow", "nan", "non-finite", "leak", "infinite loop", "escape",
+        "injection", "denominator", "zero-norm", "corrupt", "validate", "guard", "race",
+        "clamp", "align", "reject", "preserve", "prioritize", "normalize",
+    )
+
+    repo = _repo_from_item(item)
+    pr_num = int(item.get("number") or 0)
+    title = str(item.get("title") or "")
+    title_l = title.lower()
+    info = repo_meta.get(repo, {})
+    stars = int(info.get("stars") or 0)
+    domain = domain_override or classify_repo(repo, info)
+
+    # 1. Repository impact / stars (42%) — strongly rewards high-star upstream repos
+    impact_score = min(1.0, math.log10(max(10, stars)) / 4.15)
+
+    # 2. Technical depth (28%)
+    depth_hits = sum(1 for kw in depth_keywords if kw in title_l)
+    depth_score = min(1.0, 0.42 + 0.20 * depth_hits)
+
+    # 3. Practical bug severity (15%)
+    sev_hits = sum(1 for kw in severity_keywords if kw in title_l)
+    sev_score = min(1.0, 0.40 + 0.22 * sev_hits)
+
+    # 4. Recency (15%) — lets newly merged high-signal PRs surface naturally
+    ts = item.get("closed_at") or item.get("updated_at") or ""
+    recency_score = 0.5
+    if ts:
+        try:
+            age_days = max(
+                0.0,
+                (now - datetime.fromisoformat(ts.replace("Z", "+00:00"))).total_seconds()
+                / 86400.0,
+            )
+            recency_score = math.exp(-age_days / 21.0)
+        except ValueError:
+            pass
+
+    total = (
+        0.42 * impact_score
+        + 0.28 * depth_score
+        + 0.15 * sev_score
+        + 0.15 * recency_score
+    ) * 100.0
+
+    return {
+        "repo": repo,
+        "pr": pr_num,
+        "domain": domain,
+        "domain_key": DOMAIN_NAME_TO_KEY.get(domain, "agents"),
+        "stars": stars,
+        "title": title,
+        "score": round(total, 1),
+    }
+
+
+def select_featured_contributions(
+    all_items: list[dict],
+    featured_entries: list[dict],
+    repo_meta: dict[str, dict],
+    per_domain: dict[str, int] | None = None,
+) -> list[dict]:
+    """Build hybrid Selected Contributions: pinned entries + dynamically scored top PRs per domain."""
+    quotas = per_domain or SELECTED_PER_DOMAIN
+    now = datetime.now(timezone.utc)
+
+    # Index metadata/overrides from featured.yml by (repo, pr)
+    config_by_key: dict[tuple[str, int], dict] = {}
+    excluded_repos: set[str] = set()
+    excluded_keys: set[tuple[str, int]] = set()
+    pinned_by_domain: dict[str, list[dict]] = {dk: [] for dk, _, _ in FEATURED_DOMAINS}
+    used_repos: set[str] = set()
+
+    for entry in featured_entries:
+        repo = str(entry.get("repo") or "").strip()
+        pr_num = entry.get("pr")
+        if not repo:
+            continue
+        if entry.get("exclude", False):
+            if pr_num is not None:
+                excluded_keys.add((repo.lower(), int(pr_num)))
+            else:
+                excluded_repos.add(repo.lower())
+            continue
+        if pr_num is None:
+            continue
+        key = (repo.lower(), int(pr_num))
+        config_by_key[key] = entry
+        if entry.get("pinned", False) and entry.get("featured", True):
+            domain_key = str(entry.get("domain") or "").lower()
+            if domain_key not in pinned_by_domain:
+                domain_key = DOMAIN_NAME_TO_KEY.get(
+                    classify_repo(repo, repo_meta.get(repo, {})), "agents"
+                )
+            pinned_by_domain[domain_key].append(
+                {
+                    "repo": repo,
+                    "pr": int(pr_num),
+                    "domain": domain_key,
+                    "highlight": str(entry.get("highlight") or ""),
+                    "featured": True,
+                    "pinned": True,
+                    "stars": repo_meta.get(repo, {}).get("stars", 0),
+                }
+            )
+            used_repos.add(repo.lower())
+
+    # Score all live merged PRs and pick the best PR per repo
+    domain_key_to_label = {dk: label for dk, label, _ in FEATURED_DOMAINS}
+    best_per_repo: dict[str, dict] = {}
+    for item in all_items:
+        repo = _repo_from_item(item)
+        pr_num = int(item.get("number") or 0)
+        repo_l = repo.lower()
+        key = (repo_l, pr_num)
+        if repo_l in excluded_repos or key in excluded_keys or repo_l in used_repos:
+            continue
+        cfg = config_by_key.get(key)
+        if cfg and not cfg.get("featured", True):
+            continue
+        cfg_domain_key = str(cfg.get("domain") or "").lower() if cfg else ""
+        domain_override = domain_key_to_label.get(cfg_domain_key)
+        scored = _score_pr_item(item, repo_meta, now, domain_override=domain_override)
+        if cfg and cfg.get("highlight"):
+            scored["highlight"] = str(cfg["highlight"])
+        else:
+            scored["highlight"] = _format_auto_highlight(scored["title"])
+
+        prev = best_per_repo.get(repo_l)
+        if prev is None or (scored["score"], scored["stars"]) > (prev["score"], prev["stars"]):
+            best_per_repo[repo_l] = scored
+
+    # Fill remaining slots per domain using dynamically scored top PRs
+    selected: list[dict] = []
+    for domain_key, _, _ in FEATURED_DOMAINS:
+        quota = quotas.get(domain_key, 3)
+        pinned_rows = pinned_by_domain[domain_key][:quota]
+        remaining = max(0, quota - len(pinned_rows))
+
+        dynamic_pool = [
+            c for c in best_per_repo.values() if c["domain_key"] == domain_key
+        ]
+        dynamic_pool.sort(key=lambda c: (-c["score"], -c["stars"], c["repo"].lower()))
+        dynamic_rows = [
+            {
+                "repo": c["repo"],
+                "pr": c["pr"],
+                "domain": domain_key,
+                "highlight": c["highlight"],
+                "featured": True,
+                "pinned": False,
+                "stars": c["stars"],
+            }
+            for c in dynamic_pool[:remaining]
+        ]
+
+        # Order within each domain by live stars descending so high-impact repos lead cleanly
+        group_rows = pinned_rows + dynamic_rows
+        group_rows.sort(key=lambda r: (-int(r.get("stars") or 0), r["repo"].lower()))
+        selected.extend(group_rows)
+
+    return selected
+
+
 def score_candidate_prs(
     all_items: list[dict],
     featured_entries: list[dict],
     repo_meta: dict[str, dict],
 ) -> list[dict]:
-    """Score non-featured merged PRs across 5 weighted dimensions for manual curation."""
-    featured_keys = {(str(e["repo"]).lower(), int(e["pr"])) for e in featured_entries}
-    now = datetime.now(timezone.utc)
-
-    depth_keywords = (
-        "hnsw", "compaction", "kmeans", "dbscan", "ndcg", "map", "rrf", "bm25",
-        "bipartite", "matching", "sigmoid", "overflow", "normalization", "streaming",
-        "token", "multibyte", "cypher", "fts5", "bom", "utf-8", "redactor", "apply_patch",
-    )
-    severity_keywords = (
-        "crash", "overflow", "nan", "non-finite", "leak", "infinite loop", "escape",
-        "injection", "denominator", "zero-norm", "corrupt", "validate", "guard", "race",
-    )
-    domain_relevance = {
-        "RecSys & Eval": 1.00,
-        "IR & Search": 0.95,
-        "RAG & Memory": 0.90,
-        "LLM & Agents": 0.85,
+    """Score non-pinned merged PRs for manual highlight curation."""
+    pinned_keys = {
+        (str(e["repo"]).lower(), int(e["pr"]))
+        for e in featured_entries
+        if e.get("pinned", False) and e.get("pr") is not None
     }
-
+    now = datetime.now(timezone.utc)
     candidates: list[dict] = []
     for item in all_items:
         repo = _repo_from_item(item)
         pr_num = int(item.get("number") or 0)
-        if (repo.lower(), pr_num) in featured_keys:
+        if (repo.lower(), pr_num) in pinned_keys:
             continue
-
-        title = str(item.get("title") or "")
-        title_l = title.lower()
-        info = repo_meta.get(repo, {})
-        stars = int(info.get("stars") or 0)
-        domain = classify_repo(repo, info)
-
-        # 1. Technical depth (35%)
-        depth_hits = sum(1 for kw in depth_keywords if kw in title_l)
-        depth_score = min(1.0, 0.45 + 0.22 * depth_hits)
-
-        # 2. Research direction relevance (30%)
-        rel_score = domain_relevance.get(domain, 0.75)
-
-        # 3. Repository impact (15%)
-        impact_score = min(1.0, math.log10(max(10, stars)) / 4.2)
-
-        # 4. Practical bug severity (15%)
-        sev_hits = sum(1 for kw in severity_keywords if kw in title_l)
-        sev_score = min(1.0, 0.40 + 0.25 * sev_hits)
-
-        # 5. Recency (5%)
-        ts = item.get("closed_at") or item.get("updated_at") or ""
-        recency_score = 0.5
-        if ts:
-            try:
-                age_days = max(0.0, (now - datetime.fromisoformat(ts.replace("Z", "+00:00"))).total_seconds() / 86400.0)
-                recency_score = math.exp(-age_days / 30.0)
-            except ValueError:
-                pass
-
-        total = (
-            0.35 * depth_score
-            + 0.30 * rel_score
-            + 0.15 * impact_score
-            + 0.15 * sev_score
-            + 0.05 * recency_score
-        ) * 100.0
-
-        candidates.append(
-            {
-                "repo": repo,
-                "pr": pr_num,
-                "domain": domain,
-                "domain_key": DOMAIN_NAME_TO_KEY.get(domain, "agents"),
-                "stars": stars,
-                "title": title,
-                "score": round(total, 1),
-            }
-        )
+        candidates.append(_score_pr_item(item, repo_meta, now))
 
     candidates.sort(key=lambda c: (-c["score"], -c["stars"]))
     return candidates
@@ -776,9 +927,12 @@ def main(argv: list[str] | None = None) -> int:
     ]
 
     recent_block = format_pr_lines(all_items[: args.limit])
+    selected_entries = select_featured_contributions(
+        all_items, featured_entries, repo_meta
+    )
     selected_block = (
-        format_selected_table(featured_entries, repo_meta, args.username)
-        if featured_entries
+        format_selected_table(selected_entries, repo_meta, args.username)
+        if selected_entries
         else None
     )
 
