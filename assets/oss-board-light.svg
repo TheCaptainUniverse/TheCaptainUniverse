@@ -81,17 +81,17 @@
     <g transform="translate(28, 142)">
       <rect x="0" y="0" width="824" height="8" rx="4" fill="#dce2e8" />
       <rect x="0" y="0" width="263" height="8" rx="4" fill="#0969da" />
-      <rect x="267" y="0" width="241" height="8" rx="2" fill="#8250df" />
-      <rect x="512" y="0" width="198" height="8" rx="2" fill="#1a7f37" />
+      <rect x="267" y="0" width="263" height="8" rx="2" fill="#8250df" />
+      <rect x="534" y="0" width="176" height="8" rx="2" fill="#1a7f37" />
       <rect x="714" y="0" width="110" height="8" rx="4" fill="#9a6700" />
 
       <!-- Legend -->
       <circle cx="6" cy="26" r="3.5" fill="#0969da" />
       <text x="16" y="30" fill="#32383f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">RAG &amp; Memory (12)</text>
       <circle cx="176" cy="26" r="3.5" fill="#8250df" />
-      <text x="186" y="30" fill="#32383f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">LLM &amp; Agents (11)</text>
+      <text x="186" y="30" fill="#32383f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">LLM &amp; Agents (12)</text>
       <circle cx="346" cy="26" r="3.5" fill="#1a7f37" />
-      <text x="356" y="30" fill="#32383f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">IR &amp; Search (9)</text>
+      <text x="356" y="30" fill="#32383f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">IR &amp; Search (8)</text>
       <circle cx="492" cy="26" r="3.5" fill="#9a6700" />
       <text x="502" y="30" fill="#32383f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">RecSys &amp; Eval (5)</text>
 
@@ -146,7 +146,7 @@
         </g>
         <g transform="translate(1068, 0)">
           <rect x="0" y="0" width="193" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
-          <circle cx="14" cy="14" r="3.2" fill="#1a7f37" />
+          <circle cx="14" cy="14" r="3.2" fill="#8250df" />
           <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">arxiv-mcp-server</text>
           <text x="182" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 3.4k</text>
         </g>
@@ -242,7 +242,7 @@
         </g>
         <g transform="translate(3660, 0)">
           <rect x="0" y="0" width="193" height="28" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1" />
-          <circle cx="14" cy="14" r="3.2" fill="#1a7f37" />
+          <circle cx="14" cy="14" r="3.2" fill="#8250df" />
           <text x="24" y="18" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="500">arxiv-mcp-server</text>
           <text x="182" y="18" text-anchor="end" fill="#424a53" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">★ 3.4k</text>
         </g>
