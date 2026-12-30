@@ -32,14 +32,14 @@
 <!-- SELECTED_PRS:END -->
 
 <details>
-<summary>Recent merged PRs (<!-- MERGED_COUNT:START -->37<!-- MERGED_COUNT:END --> total)</summary>
+<summary>Recent merged PRs (<!-- MERGED_COUNT:START -->38<!-- MERGED_COUNT:END --> total)</summary>
 
 <!-- RECENT_PRS:START -->
+- `2026-12-30` — [**aurelio-labs/semantic-router#939**](https://github.com/aurelio-labs/semantic-router/pull/939): fix(bm25): avoid NaN on empty docs in encode_documents
 - `2026-12-30` — [**ssrajadh/sentrysearch#112**](https://github.com/ssrajadh/sentrysearch/pull/112): fix(search): align dedupe embeddings with sorted hits and guard non-positive limits
 - `2026-12-30` — [**bubbuild/bub#478**](https://github.com/bubbuild/bub/pull/478): fix(store): prioritize phrase windows in multi-word fuzzy search
 - `2026-12-29` — [**blazickjp/arxiv-mcp-server#317**](https://github.com/blazickjp/arxiv-mcp-server/pull/317): fix(alerts): normalize naive and aware timestamps to UTC
 - `2026-12-29` — [**ontogr/agentic-graphrag#297**](https://github.com/ontogr/agentic-graphrag/pull/297): fix(cypher): reject trailing newlines in identifiers and simplify filter_clause
-- `2026-12-29` — [**Jwuthri/Tracely-ai#175**](https://github.com/Jwuthri/Tracely-ai/pull/175): fix(spans): clamp negative limit across ClickHouse and Postgres readers
 <!-- RECENT_PRS:END -->
 
 [View all merged PRs →](https://github.com/search?q=is%3Apr+is%3Amerged+author%3ATheCaptainUniverse&type=pullrequests)
