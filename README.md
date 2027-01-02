@@ -20,7 +20,7 @@
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/dot-green-dark.svg" /><img src="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/dot-green-light.svg" width="9" height="9" alt="" /></picture> **IR & Search** | [txtai](https://github.com/neuml/txtai) | Guard empty scores & non-positive `maxscore` in `Normalize` | 13.9k | [#1971](https://github.com/neuml/txtai/pull/1971) |
 |  | [sentrysearch](https://github.com/ssrajadh/sentrysearch) | Align dedupe embeddings with sorted hits & guard `n_results` | 4.6k | [#112](https://github.com/ssrajadh/sentrysearch/pull/112) |
 |  | [pyterrier](https://github.com/terrier-org/pyterrier) | Preserve right-only queries in `Concatenate` (`^`) | 522 | [#696](https://github.com/terrier-org/pyterrier/pull/696) |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/dot-blue-dark.svg" /><img src="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/dot-blue-light.svg" width="9" height="9" alt="" /></picture> **RAG & Memory** | [camelot](https://github.com/camelot-dev/camelot) | Fix download temp-file leaks & empty table joints in `scale_image` | 3.9k | [#943](https://github.com/camelot-dev/camelot/pull/943) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/dot-blue-dark.svg" /><img src="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/dot-blue-light.svg" width="9" height="9" alt="" /></picture> **RAG & Memory** | [obsidian-second-brain](https://github.com/eugeniughelbur/obsidian-second-brain) | Keep body-prose supersedes inert and scope superseded_by to… | 5.8k | [#544](https://github.com/eugeniughelbur/obsidian-second-brain/pull/544) |
 |  | [trustgraph](https://github.com/trustgraph-ai/trustgraph) | Fix special tokens, multibyte slices & overlap bounds | 3.7k | [#1436](https://github.com/trustgraph-ai/trustgraph/pull/1436) |
 |  | [FlashRAG](https://github.com/RUC-NLPIR/FlashRAG) | Guard ROUGE / BLEU metrics against empty references | 3.6k | [#305](https://github.com/RUC-NLPIR/FlashRAG/pull/305) |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/dot-purple-dark.svg" /><img src="https://raw.githubusercontent.com/TheCaptainUniverse/TheCaptainUniverse/main/assets/dot-purple-light.svg" width="9" height="9" alt="" /></picture> **LLM & Agents** | [gptme](https://github.com/gptme/gptme) | Validate effectiveness arm counters before scoring | 4.6k | [#7297](https://github.com/gptme/gptme/pull/7297) |
@@ -32,14 +32,14 @@
 <!-- SELECTED_PRS:END -->
 
 <details>
-<summary>Recent merged PRs (<!-- MERGED_COUNT:START -->38<!-- MERGED_COUNT:END --> total)</summary>
+<summary>Recent merged PRs (<!-- MERGED_COUNT:START -->40<!-- MERGED_COUNT:END --> total)</summary>
 
 <!-- RECENT_PRS:START -->
+- `2027-01-02` — [**HarnessRouter/harnessrouter#1145**](https://github.com/HarnessRouter/harnessrouter/pull/1145): fix(memory): clear hr_title when revising Graphiti record with empty title
+- `2027-01-01` — [**eugeniughelbur/obsidian-second-brain#544**](https://github.com/eugeniughelbur/obsidian-second-brain/pull/544): Keep body-prose supersedes inert and scope superseded_by to note path
 - `2026-12-30` — [**aurelio-labs/semantic-router#939**](https://github.com/aurelio-labs/semantic-router/pull/939): fix(bm25): avoid NaN on empty docs in encode_documents
 - `2026-12-30` — [**ssrajadh/sentrysearch#112**](https://github.com/ssrajadh/sentrysearch/pull/112): fix(search): align dedupe embeddings with sorted hits and guard non-positive limits
 - `2026-12-30` — [**bubbuild/bub#478**](https://github.com/bubbuild/bub/pull/478): fix(store): prioritize phrase windows in multi-word fuzzy search
-- `2026-12-29` — [**blazickjp/arxiv-mcp-server#317**](https://github.com/blazickjp/arxiv-mcp-server/pull/317): fix(alerts): normalize naive and aware timestamps to UTC
-- `2026-12-29` — [**ontogr/agentic-graphrag#297**](https://github.com/ontogr/agentic-graphrag/pull/297): fix(cypher): reject trailing newlines in identifiers and simplify filter_clause
 <!-- RECENT_PRS:END -->
 
 [View all merged PRs →](https://github.com/search?q=is%3Apr+is%3Amerged+author%3ATheCaptainUniverse&type=pullrequests)
